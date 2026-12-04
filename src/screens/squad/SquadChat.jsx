@@ -1,9 +1,10 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Avatar, Img, Sheet, useToast } from '../../components/ui'
 import { useSquad } from '../../data/SquadContext'
 import { ME, members } from '../../data/squad'
 import { dayKey, dayLabel, duration, timeLabel } from '../../lib/dates'
 import { AudioPlayer, FileTypeTile, Lightbox, PlayBadge, useOpenItem } from './media'
+import { shrinkPhoto } from '../../lib/mediaStore'
 
 // Read / delivered ticks for my messages
 function Ticks({ status }) {
@@ -47,8 +48,8 @@ function Attachment({ item, mine, onOpen }) {
   )
 }
 
-// One chat bubble
-function Bubble({ message, showName, showAvatar, onOpen }) {
+// One chat bubble, redrawn only when its own message changes
+const Bubble = memo(function Bubble({ message, showName, showAvatar, onOpen }) {
   const mine = message.from === ME
   const member = members[message.from]
   return (
@@ -69,7 +70,7 @@ function Bubble({ message, showName, showAvatar, onOpen }) {
       </div>
     </div>
   )
-}
+})
 
 // Typing indicator
 function Typing({ from }) {
@@ -86,15 +87,6 @@ function Typing({ from }) {
     </div>
   )
 }
-
-// Read a file into a data URL
-const readAsDataUrl = (file) =>
-  new Promise((resolve, reject) => {
-    const r = new FileReader()
-    r.onload = () => resolve(r.result)
-    r.onerror = reject
-    r.readAsDataURL(file)
-  })
 
 const formatSize = (bytes) => (bytes > 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`)
 
@@ -119,9 +111,9 @@ function AttachSheet({ open, onClose, onAttach }) {
     e.target.value = ''
     if (!file) return
     if (file.type.startsWith('video/')) {
-      onAttach({ kind: 'video', name: file.name, src: URL.createObjectURL(file), size: formatSize(file.size) })
+      onAttach({ kind: 'video', name: file.name, blob: file, size: formatSize(file.size) })
     } else {
-      onAttach({ kind: 'photo', name: file.name, src: await readAsDataUrl(file) })
+      onAttach({ kind: 'photo', name: file.name, blob: await shrinkPhoto(file) })
     }
     close()
   }
@@ -131,7 +123,7 @@ function AttachSheet({ open, onClose, onAttach }) {
     e.target.value = ''
     if (!file) return
     const ext = file.name.includes('.') ? file.name.split('.').pop().toUpperCase().slice(0, 4) : 'FILE'
-    onAttach({ kind: 'document', ext, name: file.name, size: formatSize(file.size), src: URL.createObjectURL(file) })
+    onAttach({ kind: 'document', ext, name: file.name, size: formatSize(file.size), blob: file })
     close()
   }
 
@@ -209,12 +201,11 @@ function useRecorder(onDone) {
       const r = new MediaRecorder(stream)
       const startedAt = Date.now()
       r.ondataavailable = (e) => e.data.size && chunks.push(e.data)
-      r.onstop = async () => {
+      r.onstop = () => {
         stream.getTracks().forEach((t) => t.stop())
         if (cancelled.current) return
         const blob = new Blob(chunks, { type: r.mimeType || 'audio/webm' })
-        const src = await readAsDataUrl(blob)
-        onDone({ kind: 'audio', name: 'Voice note', src, seconds: Math.max(1, Math.round((Date.now() - startedAt) / 1000)) })
+        onDone({ kind: 'audio', name: 'Voice note', blob, seconds: Math.max(1, Math.round((Date.now() - startedAt) / 1000)) })
       }
       cancelled.current = false
       rec.current = r

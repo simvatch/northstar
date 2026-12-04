@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Img, usePresence, useToast } from '../../components/ui'
 import { duration } from '../../lib/dates'
@@ -115,12 +115,15 @@ export function Lightbox({ item: current, onClose }) {
 // Open a shared item in the right way for its type
 export function useOpenItem(setViewing) {
   const toast = useToast()
-  return (item) => {
-    if (item.kind === 'photo' || (item.kind === 'video' && item.src)) return setViewing(item)
-    if (item.url) return window.open(item.url, '_blank', 'noopener')
-    if (item.src) return window.open(item.src, '_blank', 'noopener')
-    toast(`Opening ${item.name}…`)
-  }
+  return useCallback(
+    (item) => {
+      if (item.kind === 'photo' || (item.kind === 'video' && item.src)) return setViewing(item)
+      if (item.url) return window.open(item.url, '_blank', 'noopener')
+      if (item.src) return window.open(item.src, '_blank', 'noopener')
+      toast(`Opening ${item.name}…`)
+    },
+    [setViewing, toast],
+  )
 }
 
 export function PlayBadge({ size = 40 }) {
