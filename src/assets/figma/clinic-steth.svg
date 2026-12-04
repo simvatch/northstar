@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Stethoscope" clip-path="url(#clip0_0_251)">
+<g id="Vector">
+</g>
+<path id="Vector_2" d="M29.5 20C29.5 21.933 27.933 23.5 26 23.5C24.067 23.5 22.5 21.933 22.5 20C22.5 18.067 24.067 16.5 26 16.5C27.933 16.5 29.5 18.067 29.5 20Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#D3CDCC"/>
+<path id="Vector_3" d="M13 18V24C13 25.3261 13.5268 26.5979 14.4645 27.5355C15.4021 28.4732 16.6739 29 18 29H21C22.3261 29 23.5979 28.4732 24.5355 27.5355C25.4732 26.5979 26 25.3261 26 24V23.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#D3CDCC"/>
+<path id="Vector_4" d="M17 5H20V10.8963C20 14.7425 16.94 17.95 13.0925 18C12.1655 18.0123 11.2453 17.8402 10.3853 17.4939C9.52532 17.1476 8.74269 16.634 8.08285 15.9827C7.42301 15.3315 6.8991 14.5557 6.54155 13.7003C6.184 12.845 5.99992 11.9271 6 11V5H9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#D3CDCC"/>
+</g>
+<defs>
+<clipPath id="clip0_0_251">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

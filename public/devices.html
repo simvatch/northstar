@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Northstar · device preview</title>
+    <style>
+      body { margin: 0; padding: 16px; background: #e9e5e3; font: 600 12px system-ui, sans-serif; color: #181415; }
+      .row { display: flex; gap: 20px; align-items: flex-start; overflow-x: auto; }
+      figure { margin: 0; }
+      figcaption { margin-bottom: 6px; }
+      iframe { border: 0; border-radius: 28px; background: #181415; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+    </style>
+  </head>
+  <body>
+    <div class="row" id="row"></div>
+    <script>
+      // Phone sizes to preview: width x height
+      const sizes = [[320, 640, 'iPhone SE (1st)'], [375, 667, 'iPhone 8'], [393, 852, 'iPhone 15'], [430, 932, 'iPhone 15 Pro Max']]
+      const route = location.hash || '#/'
+      const row = document.getElementById('row')
+      for (const [w, h, name] of sizes) {
+        const fig = document.createElement('figure')
+        fig.innerHTML = `<figcaption>${name} · ${w}×${h}</figcaption><iframe src="/${route}" width="${w}" height="${h}"></iframe>`
+        row.appendChild(fig)
+      }
+      window.addEventListener('hashchange', () => location.reload())
+    </script>
+  </body>
+</html>

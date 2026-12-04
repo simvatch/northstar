@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73.776" height="73.776" viewBox="315.826 14.5211 73.7762 73.7762" fill="none">
+<g id="dude animation2">
+<g id="Frame 2087325939">
+<g id="Ellipse 329" filter="url(#filter0_fg_1_31)">
+<circle cx="352.714" cy="51.4091" r="20.5088" fill="url(#paint1_linear_1_31)"/>
+</g>
+<g id="eyes">
+<path id="Union" d="M337.655 47.4512C335.813 49.3845 335.887 52.4451 337.821 54.2869C339.754 56.1285 342.814 56.0539 344.656 54.1208C345.445 53.292 345.881 52.2564 345.971 51.1982L345.973 51.2002C346.176 48.8397 346.894 48.0859 349.242 47.7689L349.241 47.7676C350.293 47.6264 351.306 47.1411 352.096 46.3128C353.938 44.3797 353.863 41.319 351.93 39.4772C349.997 37.6353 346.936 37.7094 345.095 39.6427C344.306 40.471 343.869 41.5063 343.779 42.5639L343.735 42.9884C343.48 45.0174 342.711 45.698 340.51 45.9951C339.458 46.1362 338.445 46.6228 337.655 47.4512Z" fill="white"/>
+<mask id="mask0_1_31" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="336" y="38" width="18" height="18">
+<path id="Union_2" d="M337.655 47.4512C335.813 49.3845 335.887 52.4451 337.821 54.2869C339.754 56.1285 342.814 56.0539 344.656 54.1208C345.445 53.292 345.881 52.2564 345.971 51.1982L345.973 51.2002C346.176 48.8397 346.894 48.0859 349.242 47.7689L349.241 47.7676C350.293 47.6264 351.306 47.1411 352.096 46.3128C353.938 44.3797 353.863 41.319 351.93 39.4772C349.997 37.6353 346.936 37.7094 345.095 39.6427C344.306 40.471 343.869 41.5063 343.779 42.5639L343.735 42.9884C343.48 45.0174 342.711 45.698 340.51 45.9951C339.458 46.1362 338.445 46.6228 337.655 47.4512Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1_31)">
+<circle id="eye" cx="340.384" cy="48.7736" r="1.73556" fill="black"/>
+<circle id="eye_2" cx="347.371" cy="41.6495" r="1.73556" fill="black"/>
+</g>
+</g>
+<path id="Ellipse 314" opacity="0.4" d="M353.663 49.2193C354.257 49.4605 354.543 50.1378 354.302 50.732C354.061 51.3262 353.383 51.6123 352.789 51.3711" stroke-width="1.25" stroke-linecap="round" stroke="#920000"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_fg_1_31" x="315.826" y="14.5211" width="73.7762" height="73.7762" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="8.18965" result="effect1_foregroundBlur_1_31"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="9527" />
+<feDisplacementMap in="effect1_foregroundBlur_1_31" scale="9.5545969009399414" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect2_texture_1_31">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<linearGradient id="paint1_linear_1_31" x1="345.748" y1="44.1588" x2="369.25" y2="45.7499" gradientUnits="userSpaceOnUse">
+<stop offset="0.396544" stop-color="#F64A55"/>
+<stop offset="1" stop-color="#F64A55" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
