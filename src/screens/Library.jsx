@@ -17,6 +17,8 @@ const guides = [
   { emoji: '🚀', title: 'Your starter kit', meta: '10 slides', cats: ['treatment'] },
   { emoji: '💉', title: 'Injection guide', meta: 'Step by step', cats: ['treatment'] },
   { emoji: '🎧', title: 'Mindful eating', meta: 'Audio · 8 min', cats: ['mindset'] },
+  { emoji: '🍲', title: 'Popotte', meta: 'Your recipe assistant', cats: ['recipes'] },
+  { emoji: '🏃', title: 'APA', meta: 'Adapted activity', cats: ['activity'] },
 ]
 
 const recipes = [

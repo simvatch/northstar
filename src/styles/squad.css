@@ -2,13 +2,13 @@
 .squad-switch {
   position: relative;
   z-index: 19;
-  padding: 0 var(--pad) 12px;
+  padding: 0 var(--pad) 8px;
   background: #fff;
 }
 
 .squad-switch-sticky {
   position: sticky;
-  top: 72px;
+  top: calc(var(--top-gap) + 72px);
   background: linear-gradient(180deg, #fff 75%, rgba(255, 255, 255, 0));
 }
 
@@ -53,7 +53,7 @@
 
 /* ---------- Squad: chat ---------- */
 .screen-fixed {
-  height: calc(100dvh - max(var(--safe-top), 10px));
+  height: calc(100dvh - var(--top-gap));
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -160,7 +160,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 16px;
 }
 
 .pinned-text {
@@ -168,7 +168,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .pinned-label {
@@ -177,11 +177,16 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.24px;
 }
 
 .pinned-body {
   overflow: hidden;
   font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.24px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -718,7 +723,7 @@
   background: #fff;
   border: 2px solid #d3cdcc;
   border-radius: var(--radius-card);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-medium);
 }
 
 .your-week-head {
@@ -841,7 +846,7 @@
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-medium);
   animation: msg-in 0.25s ease;
 }
 
@@ -1100,18 +1105,6 @@
   font-weight: 700;
 }
 
-.file-day {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.file-day-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1284,4 +1277,8 @@
 
 .messages-inner {
   animation: screen-in var(--smart) both;
+}
+
+.files-earlier {
+  align-self: center;
 }

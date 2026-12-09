@@ -6,14 +6,15 @@ import { asset } from '../lib/assets'
 
 const consultations = [
   // crop: [left, top, width, height] of the image inside its frame, as in Figma
-  { label: 'See an endocrinologist', icon: 'care-endo2.webp', w: 48, h: 57.455, crop: ['-16.67%', '-5.7%', '133.33%', '111.39%'], bg: '#ffcfd2', shadow: 'rgba(255,92,97,0.1)' },
-  { label: 'See a physio', icon: 'care-physio2.webp', w: 48, h: 48, crop: ['-15.73%', '-19.25%', '137.5%', '137.5%'], bg: '#cceddd', shadow: 'rgba(155,225,189,0.2)' },
-  { label: 'Manage your Stress', icon: 'care-stress.webp', w: 48, h: 48, bg: '#fbdda2', shadow: 'rgba(255,255,182,0.2)' },
   { label: 'Improve my sleep', icon: 'care-sleep.webp', w: 45, h: 48, bg: '#b6dbff', shadow: 'rgba(182,219,255,0.2)' },
+  { label: 'See a physio', icon: 'care-physio2.webp', w: 48, h: 48, crop: ['-15.73%', '-19.25%', '137.5%', '137.5%'], bg: '#cceddd', shadow: 'rgba(155,225,189,0.2)' },
+  { label: 'Manage your Stress', icon: 'care-stress.webp', w: 48, h: 48, bg: '#fbdda2', shadow: 'rgba(255,255,182,0.2)', drop: '0 8.866px 6.65px', wide: true },
+  { label: 'See an endocrinologist', icon: 'care-endo2.webp', w: 48, h: 57.455, crop: ['-16.67%', '-5.7%', '133.33%', '111.39%'], bg: '#ffcfd2', shadow: 'rgba(255,92,97,0.1)' },
 ]
 
 const previous = [
   { name: 'Dr Alice Dupont', time: '05.21', icon: 'dr-alice.png', unread: 6 },
+  { name: 'Dr. Quinn West, dietician', time: '05.12', preview: 'Remember to stay hydrated and keep your meals balanced. You’ve got this!', icon: 'dr-quinn.png' },
   { name: 'Dr. Quinn West, dietician', time: '05.12', preview: 'Remember to stay hydrated and keep your meals balanced. You’ve got this!', icon: 'dr-quinn.png' },
 ]
 
@@ -24,14 +25,15 @@ export default function Clinic() {
   return (
     <main className="screen">
       <TopBar />
-      <div className="screen-body">
+      <div className="screen-body clinic">
+        <div className="clinic-top">
         <section className="section">
           <h1 className="clinic-title">
             <Img name="clinic-steth.svg" size={32} />
             Qare Clinic
           </h1>
-          <button type="button" className="clinic-cta" onClick={() => toast('Opening your next action…')}>
-            Do my next action
+          <button type="button" className="clinic-cta" onClick={() => toast('Connecting you with a doctor…')}>
+            Speak to a doctor
           </button>
         </section>
 
@@ -39,7 +41,7 @@ export default function Clinic() {
           <h2 className="section-title">Other consultations</h2>
           <div className="carousel consult-row">
             {consultations.map((c) => (
-              <button key={c.label} type="button" className="consult" style={{ background: c.bg, filter: `drop-shadow(0 8px 6px ${c.shadow})` }} onClick={() => toast(`${c.label}: booking coming soon`)}>
+              <button key={c.label} type="button" className={`consult ${c.wide ? 'consult-wide' : ''}`} style={{ background: c.bg, filter: `drop-shadow(${c.drop || '0 8px 6px'} ${c.shadow})` }} onClick={() => toast(`${c.label}: booking coming soon`)}>
                 <span className="consult-art" style={{ width: c.w, height: c.h }}>
                   {c.crop ? (
                     <img src={asset(c.icon)} alt="" className="consult-crop" style={{ left: c.crop[0], top: c.crop[1], width: c.crop[2], height: c.crop[3] }} />
@@ -52,6 +54,7 @@ export default function Clinic() {
             ))}
           </div>
         </section>
+        </div>
 
         <section className="section clinic-library">
           <h2 className="section-title">Medical advice library</h2>
@@ -65,10 +68,10 @@ export default function Clinic() {
           </form>
         </section>
 
-        <section className="section">
+        <section className="section clinic-previous">
           <h2 className="section-title">Previous consultations</h2>
-          {previous.map((p) => (
-            <button key={p.name} type="button" className="topic" onClick={() => toast(`Opening your consultation with ${p.name}…`)}>
+          {previous.map((p, i) => (
+            <button key={i} type="button" className="topic" onClick={() => toast(`Opening your consultation with ${p.name}…`)}>
               <span className="topic-icon">
                 <Img name={p.icon} size={48} />
               </span>

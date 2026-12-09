@@ -1,7 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { asset } from '../lib/assets'
 import { members } from '../data/squad'
+import { squirclePath } from '../lib/squircle'
 
 // Tintable icon drawn from an SVG asset
 export function MaskIcon({ name, size = 20, className = '' }) {
@@ -18,6 +19,36 @@ export function MaskIcon({ name, size = 20, className = '' }) {
 // Plain image icon at its design size
 export function Img({ name, size, className = '', alt = '' }) {
   return <img src={asset(name)} width={size} height={size} className={className} alt={alt} draggable="false" />
+}
+
+// Box with Figma smoothed (iOS-style) corners and an optional inside stroke
+export function Squircle({ as: Tag = 'div', radius, smoothing = 0.6, stroke, strokeWidth = 1, className = '', style, children, ...rest }) {
+  const ref = useRef(null)
+  const [size, setSize] = useState(null)
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => setSize((prev) => (prev && prev.w === el.offsetWidth && prev.h === el.offsetHeight ? prev : { w: el.offsetWidth, h: el.offsetHeight }))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const d = size ? squirclePath(size.w, size.h, radius, smoothing) : ''
+  const shape = d ? { clipPath: `path('${d}')`, WebkitClipPath: `path('${d}')`, borderRadius: 0 } : { borderRadius: radius }
+
+  return (
+    <Tag ref={ref} className={`squircle ${className}`} style={{ ...style, ...shape }} {...rest}>
+      {children}
+      {stroke && d && (
+        <svg className="squircle-stroke" width={size.w} height={size.h} aria-hidden="true">
+          <path d={d} fill="none" stroke={stroke} strokeWidth={strokeWidth * 2} />
+        </svg>
+      )}
+    </Tag>
+  )
 }
 
 // Member avatar: photo or initials

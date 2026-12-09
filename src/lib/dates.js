@@ -28,6 +28,24 @@ export function dayLabel(iso) {
   return d.toLocaleDateString('en-GB', opts)
 }
 
+// Monday that starts the week, used for grouping
+export function weekKey(iso) {
+  const d = new Date(startOfDay(iso))
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+  return d.getTime()
+}
+
+// Week range such as Week 7-13 Dec
+export function weekLabel(iso) {
+  const start = new Date(weekKey(iso))
+  const end = new Date(start)
+  end.setDate(start.getDate() + 6)
+  const month = (d) => d.toLocaleDateString('en-GB', { month: 'short' })
+  const year = end.getFullYear() !== new Date().getFullYear() ? ` ${end.getFullYear()}` : ''
+  if (start.getMonth() === end.getMonth()) return `Week ${start.getDate()}-${end.getDate()} ${month(end)}${year}`
+  return `Week ${start.getDate()} ${month(start)}-${end.getDate()} ${month(end)}${year}`
+}
+
 // Short date such as 10 Jun
 export function shortDate(iso) {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })

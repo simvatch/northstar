@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import TopBar from '../components/TopBar'
 import Frank from '../components/Frank'
-import { Img, Sheet, useToast } from '../components/ui'
+import { Img, Sheet, Squircle, useToast } from '../components/ui'
 import { asset } from '../lib/assets'
 
 const seedTopics = [
@@ -13,7 +13,8 @@ const seedTopics = [
 // One topic row
 function Topic({ topic, onOpen }) {
   return (
-    <button type="button" className="topic" onClick={onOpen}>
+    <div className="topic-shadow">
+    <Squircle as="button" type="button" radius={28} stroke="#ededed" className="topic topic-smooth" onClick={onOpen}>
       <span className="topic-icon" style={{ background: topic.bg }}>
         {topic.icon ? <Img name={topic.icon} size={48} /> : <span className="topic-emoji">💬</span>}
       </span>
@@ -33,7 +34,8 @@ function Topic({ topic, onOpen }) {
           {topic.unread > 0 && <span className={`topic-badge ${topic.faded ? 'faded' : ''}`}>{topic.unread}</span>}
         </span>
       </span>
-    </button>
+    </Squircle>
+    </div>
   )
 }
 
@@ -60,7 +62,7 @@ export default function Community() {
   return (
     <main className="screen">
       <TopBar />
-      <div className="screen-body">
+      <div className="screen-body community">
         <section className="section">
           <div className="section-head community-head">
             <h1 className="page-title">Community</h1>
@@ -70,7 +72,8 @@ export default function Community() {
             </button>
           </div>
 
-          <article className="event-banner" style={{ backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.75) 68%), url("${asset('banner.webp')}")` }}>
+          <div className="event-banner-shadow">
+          <Squircle as="article" radius={44} stroke="rgba(0, 0, 0, 0.07)" className="event-banner" style={{ backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.75) 68.479%), url("${asset('banner.webp')}")` }}>
             <div className="event-info">
               <p className="event-date">Saturday, 12 February · 10:00 AM</p>
               <h2>Park Run in Richmond</h2>
@@ -90,7 +93,8 @@ export default function Community() {
                 Details
               </button>
             </div>
-          </article>
+          </Squircle>
+          </div>
         </section>
 
         <section className="section topics-section">
@@ -117,7 +121,8 @@ export default function Community() {
 
         <section className="section">
           <h2 className="section-title">Need to talk to someone?</h2>
-          <button type="button" className="talk-card" onClick={() => toast('Opening clinician chat…')}>
+          <div className="talk-shadow">
+          <Squircle as="button" type="button" radius={28} stroke="#f2eeee" className="talk-card" onClick={() => toast('Opening clinician chat…')}>
             <span className="talk-icon">
               <Img name="stethoscope-32.svg" size={32} />
             </span>
@@ -126,8 +131,10 @@ export default function Community() {
               <span>Get support with your plan or medication.</span>
             </span>
             <Img name="caret-right.svg" size={16} />
-          </button>
-          <button type="button" className="talk-card" onClick={() => toast('Opening customer service…')}>
+          </Squircle>
+          </div>
+          <div className="talk-shadow">
+          <Squircle as="button" type="button" radius={28} stroke="#f2eeee" className="talk-card" onClick={() => toast('Opening customer service…')}>
             <span className="talk-icon">
               <Img name="headset.svg" size={32} />
             </span>
@@ -136,7 +143,8 @@ export default function Community() {
               <span>Talk about payments, accounts, or process issues</span>
             </span>
             <Img name="caret-right.svg" size={16} />
-          </button>
+          </Squircle>
+          </div>
         </section>
       </div>
       <Frank />

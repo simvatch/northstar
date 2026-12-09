@@ -125,7 +125,7 @@
 .frank-chat {
   position: fixed;
   z-index: 37;
-  top: max(var(--safe-top), 10px);
+  top: var(--top-gap);
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
@@ -300,6 +300,10 @@
 }
 
 /* ---------- Community ---------- */
+.community {
+  padding-top: 9px;
+}
+
 .community-head {
   align-items: center;
 }
@@ -317,6 +321,10 @@
   font-weight: 700;
 }
 
+.event-banner-shadow {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.16));
+}
+
 .event-banner {
   display: flex;
   flex-direction: column;
@@ -324,11 +332,12 @@
   gap: 10px;
   min-height: 321px;
   padding: 24px;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  border-radius: var(--radius-sheet);
-  background-size: cover;
-  background-position: 40% 30%;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  background-size: 100% 100%, 162.89% 140.14%;
+  background-position: 0 0, 58.56% 100%;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-blend-mode: darken, normal;
   color: #fff;
 }
 
@@ -351,8 +360,12 @@
 }
 
 .event-btn {
-  flex: 1;
-  height: 38px;
+  flex: 1 0 0;
+  min-width: 0;
+  height: 37.74px;
+  padding: 8.96px 16.98px;
+  border: 1px solid transparent;
+  line-height: 1.45;
   border-radius: 81px;
   background: #fff;
   color: var(--black);
@@ -370,7 +383,6 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #fff;
   font-weight: 500;
-  backdrop-filter: blur(6px);
 }
 
 .topics-section {
@@ -405,8 +417,18 @@
   text-align: left;
 }
 
-.topic + .topic {
+.topic + .topic,
+.topic-shadow + .topic-shadow {
   margin-top: 4px;
+}
+
+.topic-shadow {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.03));
+}
+
+.topic-smooth {
+  border-color: transparent;
+  filter: none;
 }
 
 .topic-icon {
@@ -510,10 +532,12 @@
   width: 100%;
   padding: 12px 20px 12px 12px;
   background: #fff;
-  border: 1px solid #f2eeee;
-  border-radius: var(--radius-card);
-  filter: drop-shadow(0 8px 12px rgba(195, 195, 195, 0.2));
+  border: 1px solid transparent;
   text-align: left;
+}
+
+.talk-shadow {
+  filter: drop-shadow(0 8px 24px rgba(195, 195, 195, 0.2));
 }
 
 .talk-icon {
@@ -549,6 +573,7 @@
 /* ---------- Library ---------- */
 .library {
   gap: 24px;
+  padding-top: 18px;
 }
 
 .library-top {
@@ -616,14 +641,17 @@
 
 .guide-emoji {
   font-size: 22px;
+  line-height: 22px;
 }
 
 .guide b {
   font-size: 14px;
+  line-height: 20px;
 }
 
 .guide span:last-child {
   font-size: 11px;
+  line-height: 16px;
   color: var(--muted);
 }
 
@@ -796,6 +824,20 @@
 }
 
 /* ---------- Clinic ---------- */
+.clinic {
+  padding-top: 9px;
+}
+
+.clinic-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clinic-top > .section:first-child {
+  gap: 16px;
+}
+
 .clinic-title {
   display: flex;
   align-items: center;
@@ -808,7 +850,9 @@
 
 .clinic-cta {
   width: 100%;
-  padding: 12px 16px;
+  height: 56px;
+  padding: 18px 16px;
+  line-height: normal;
   border-radius: 200px;
   background: var(--black);
   color: #fff;
@@ -823,6 +867,8 @@
 
 .consult-row {
   padding-bottom: 20px;
+  margin-top: -4px;
+  margin-bottom: -20px;
 }
 
 .consult {
@@ -838,6 +884,11 @@
   font-weight: 700;
   line-height: 1.2;
   text-align: left;
+}
+
+.consult-wide {
+  padding: 22.166px;
+  border-radius: 35.466px;
 }
 
 .consult-art {
@@ -859,12 +910,20 @@
   max-width: none;
 }
 
-.clinic-library {
+.clinic-library,
+.clinic-previous {
   gap: 8px;
 }
 
+.clinic-library .section-title,
+.clinic-previous .section-title {
+  line-height: 28px;
+}
+
 .clinic-library .search-field {
-  padding: 10px 14px 10px 12px;
+  height: 40px;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
   box-shadow: none;
 }
 
@@ -874,7 +933,8 @@
 }
 
 .clinic-library .search-field input {
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: -0.24px;
 }
 
 /* Unread count beside the clinician's name */

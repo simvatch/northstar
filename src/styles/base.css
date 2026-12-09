@@ -14,13 +14,15 @@
   --blue: #3e8eef;
   --mint: #17a488;
   --radius-card: 28px;
+  --shadow-medium: 2px 4px 24px -4px rgba(51, 52, 67, 0.16);
   --radius-sheet: 44px;
   --pad: 20px;
   --ease-out: cubic-bezier(0, 0, 0.58, 1);
   --smart: 300ms var(--ease-out);
-  --font: 'Garet', 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Garet', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --top-gap: max(var(--safe-top), 10px);
   --tabbar-space: calc(64px + 16px + max(var(--safe-bottom), 12px));
 }
 
@@ -98,12 +100,29 @@ a {
 /* White rounded screen under the dark status area */
 .screen {
   position: relative;
-  min-height: calc(100dvh - max(var(--safe-top), 10px));
-  margin-top: max(var(--safe-top), 10px);
+  min-height: calc(100dvh - var(--top-gap));
+  margin-top: var(--top-gap);
   background: #fff;
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   padding-bottom: calc(var(--tabbar-space) + 24px);
   overflow-x: clip;
+}
+
+/* Dark status bar and fixed sheet corners: content scrolls beneath them */
+.screen::before {
+  content: '';
+  position: fixed;
+  z-index: 36;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 480px);
+  height: calc(var(--top-gap) + var(--radius-sheet));
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bar), var(--bar)) top / 100% var(--top-gap) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--black) var(--radius-sheet)) left bottom / var(--radius-sheet) var(--radius-sheet) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--black) var(--radius-sheet)) right bottom / var(--radius-sheet) var(--radius-sheet) no-repeat;
 }
 
 .screen-body {
@@ -116,7 +135,7 @@ a {
 /* Sticky header with yellow wash */
 .topbar {
   position: sticky;
-  top: 0;
+  top: var(--top-gap);
   z-index: 20;
   display: flex;
   align-items: center;
@@ -133,7 +152,7 @@ a {
   background: none;
   position: absolute;
   inset: 0 0 auto 0;
-  padding-top: calc(max(var(--safe-top), 10px) + 6px);
+  padding-top: calc(var(--top-gap) + 6px);
 }
 
 .programme-pill {
@@ -318,6 +337,17 @@ a {
   height: 40px;
 }
 
+
+/* Smoothed corners */
+.squircle {
+  position: relative;
+}
+
+.squircle-stroke {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 
 /* Avatars */
 .avatar {

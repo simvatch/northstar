@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Chips, Img, SearchField } from '../../components/ui'
 import { useSquad } from '../../data/SquadContext'
 import { members } from '../../data/squad'
-import { dayKey, dayLabel, shortDate } from '../../lib/dates'
+import { shortDate, weekKey, weekLabel } from '../../lib/dates'
 import { FileTypeTile, Lightbox, PlayBadge, useOpenItem } from './media'
 
 const kinds = [
@@ -15,14 +15,22 @@ const kinds = [
 // Videos shared from a phone sit with the photos
 const group = (item) => (item.kind === 'video' ? 'photo' : item.kind)
 
-// Sections shown in the overview, in design order
-const overview = [
-  { id: 'photo', title: 'Photos' },
-  { id: 'document', title: 'Documents', limit: 3 },
-  { id: 'link', title: 'Links', limit: 3 },
-]
+// Rows shown per week before See all, and weeks shown per step in the overview
+const WEEK_LIMIT = 3
+const WEEK_STEP = 2
 
 const newestFirst = (a, b) => new Date(b.at) - new Date(a.at)
+
+// Newest week first, items newest first within each week
+function byWeek(list) {
+  const out = []
+  for (const item of [...list].sort(newestFirst)) {
+    const key = weekKey(item.at)
+    if (!out.length || out.at(-1).key !== key) out.push({ key, label: weekLabel(item.at), items: [] })
+    out.at(-1).items.push(item)
+  }
+  return out
+}
 
 const sender = (item) => members[item.by]?.short || members[item.by]?.name || 'Someone'
 
@@ -65,6 +73,8 @@ export default function SquadFiles() {
   const [query, setQuery] = useState('')
   const [kind, setKind] = useState('all')
   const [viewing, setViewing] = useState(null)
+  const [openWeeks, setOpenWeeks] = useState({})
+  const [weekCount, setWeekCount] = useState(WEEK_STEP)
   const openItem = useOpenItem(setViewing)
 
   const counts = useMemo(() => {
@@ -73,21 +83,15 @@ export default function SquadFiles() {
     return c
   }, [files])
 
-  // Newest first, grouped by day
+  // Filtered and searched results, grouped by week
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const list = files
-      .filter((f) => kind === 'all' || group(f) === kind)
-      .filter((f) => !q || q.split(/\s+/).every((word) => haystack(f).includes(word)))
-      .sort(newestFirst)
-    const out = []
-    for (const item of list) {
-      const key = dayKey(item.at)
-      if (!out.length || out.at(-1).key !== key) out.push({ key, label: dayLabel(item.at), items: [] })
-      out.at(-1).items.push(item)
-    }
-    return out
+    return byWeek(files.filter((f) => kind === 'all' || group(f) === kind).filter((f) => !q || q.split(/\s+/).every((word) => haystack(f).includes(word))))
   }, [files, kind, query])
+
+  // Overview: photos on top, then documents and links arranged by week
+  const photos = useMemo(() => files.filter((f) => group(f) === 'photo').sort(newestFirst), [files])
+  const weeks = useMemo(() => byWeek(files.filter((f) => group(f) === 'document' || group(f) === 'link')), [files])
 
   const browsing = kind !== 'all' || query.trim() !== ''
 
@@ -134,28 +138,27 @@ export default function SquadFiles() {
 
         {browsing
           ? groups.map((g) => (
-              <div key={g.key} className="file-day">
-                <h3 className="file-day-label">{g.label}</h3>
+              <div key={g.key} className="file-section">
+                <div className="file-section-head">
+                  <h3>{g.label}</h3>
+                </div>
                 {renderItems(g.items)}
               </div>
             ))
-          : overview.map((sec) => {
-              const items = files.filter((f) => group(f) === sec.id).sort(newestFirst)
-              if (!items.length) return null
-              const shown = sec.id === 'photo' ? items.slice(0, 3) : items.slice(0, sec.limit)
-              const hidden = items.length - shown.length
-              return (
-                <div key={sec.id} className={`file-section file-section-${sec.id}`}>
-                  <div className="file-section-head">
-                    <h3>{sec.title}</h3>
-                    <button type="button" className="see-all" onClick={() => setKind(sec.id)}>
-                      See all
-                    </button>
-                  </div>
-                  {sec.id === 'photo' ? (
+          : (
+              <>
+                {photos.length > 0 && (
+                  <div className="file-section file-section-photo">
+                    <div className="file-section-head">
+                      <h3>Photos</h3>
+                      <button type="button" className="see-all" onClick={() => setKind('photo')}>
+                        See all
+                      </button>
+                    </div>
                     <div className="photo-grid">
-                      {shown.map((p, i) => {
-                        const more = i === shown.length - 1 && hidden > 0
+                      {photos.slice(0, 3).map((p, i) => {
+                        const hidden = photos.length - 3
+                        const more = i === 2 && hidden > 0
                         return (
                           <button key={p.id} type="button" className="photo-tile" onClick={() => (more ? setKind('photo') : openItem(p))} aria-label={more ? `See ${hidden} more photos` : `${p.name} from ${sender(p)}`}>
                             <Tile item={p} />
@@ -164,12 +167,34 @@ export default function SquadFiles() {
                         )
                       })}
                     </div>
-                  ) : (
-                    renderItems(shown)
-                  )}
-                </div>
-              )
-            })}
+                  </div>
+                )}
+
+                {weeks.slice(0, weekCount).map((w) => {
+                  const open = openWeeks[w.key]
+                  const extra = w.items.length > WEEK_LIMIT
+                  return (
+                    <div key={w.key} className="file-section">
+                      <div className="file-section-head">
+                        <h3>{w.label}</h3>
+                        {extra && (
+                          <button type="button" className="see-all" onClick={() => setOpenWeeks((o) => ({ ...o, [w.key]: !open }))} aria-expanded={!!open}>
+                            {open ? 'Show less' : 'See all'}
+                          </button>
+                        )}
+                      </div>
+                      {renderItems(open ? w.items : w.items.slice(0, WEEK_LIMIT))}
+                    </div>
+                  )
+                })}
+
+                {weeks.length > weekCount && (
+                  <button type="button" className="pill-btn pill-outline files-earlier" onClick={() => setWeekCount((c) => c + WEEK_STEP)}>
+                    Earlier weeks
+                  </button>
+                )}
+              </>
+            )}
 
         <div className="files-info">
           <Img name="lock.svg" size={16} />
