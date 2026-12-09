@@ -1278,7 +1278,3 @@
 .messages-inner {
   animation: screen-in var(--smart) both;
 }
-
-.files-earlier {
-  align-self: center;
-}

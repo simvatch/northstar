@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Chips, Img, SearchField } from '../../components/ui'
 import { useSquad } from '../../data/SquadContext'
 import { members } from '../../data/squad'
-import { shortDate, weekKey, weekLabel } from '../../lib/dates'
+import { shortDate, weekLabel } from '../../lib/dates'
 import { FileTypeTile, Lightbox, PlayBadge, useOpenItem } from './media'
 
 const kinds = [
@@ -15,21 +15,38 @@ const kinds = [
 // Videos shared from a phone sit with the photos
 const group = (item) => (item.kind === 'video' ? 'photo' : item.kind)
 
-// Rows shown per week before See all, and weeks shown per step in the overview
+// Rows shown per week before See all
 const WEEK_LIMIT = 3
-const WEEK_STEP = 2
+
+// Weeks fixed by the Figma design, in design order, with the December days they cover
+const DESIGN_WEEKS = [
+  { label: 'Week 7-14 Dec', month: 11, from: 7, to: 14 },
+  { label: 'Week 15-24 Dec', month: 11, from: 15, to: 24 },
+]
+
+// Design week for a date, otherwise its Monday-to-Sunday week
+function weekOf(item) {
+  if (item.week) return item.week
+  const d = new Date(item.at)
+  const design = DESIGN_WEEKS.find((w) => d.getMonth() === w.month && d.getDate() >= w.from && d.getDate() <= w.to)
+  return design ? design.label : weekLabel(item.at)
+}
 
 const newestFirst = (a, b) => new Date(b.at) - new Date(a.at)
 
-// Newest week first, items newest first within each week
+// Newer shares first, then the design weeks in design order, then older weeks
 function byWeek(list) {
-  const out = []
+  const map = new Map()
   for (const item of [...list].sort(newestFirst)) {
-    const key = weekKey(item.at)
-    if (!out.length || out.at(-1).key !== key) out.push({ key, label: weekLabel(item.at), items: [] })
-    out.at(-1).items.push(item)
+    const label = weekOf(item)
+    if (!map.has(label)) map.set(label, [])
+    map.get(label).push(item)
   }
-  return out
+  const groups = [...map].map(([label, items]) => ({ key: label, label, items, design: DESIGN_WEEKS.findIndex((w) => w.label === label), newest: new Date(items[0].at).getTime() }))
+  const design = groups.filter((g) => g.design >= 0).sort((a, b) => a.design - b.design)
+  const latest = design.length ? Math.max(...design.map((g) => g.newest)) : -Infinity
+  const others = groups.filter((g) => g.design < 0)
+  return [...others.filter((g) => g.newest > latest), ...design, ...others.filter((g) => g.newest <= latest)]
 }
 
 const sender = (item) => members[item.by]?.short || members[item.by]?.name || 'Someone'
@@ -39,7 +56,7 @@ const haystack = (item) => [item.name, sender(item), item.domain, item.ext, item
 
 // Document or link row
 function FileRow({ item, onOpen }) {
-  const meta = item.kind === 'link' ? `${item.domain} · ${sender(item)}` : `${sender(item)} · ${item.size} · ${shortDate(item.at)}`
+  const meta = item.kind === 'link' ? `${item.domain} · ${sender(item)}` : `${sender(item)} · ${item.size} · ${item.date || shortDate(item.at)}`
   return (
     <button type="button" className="file-row card" onClick={() => onOpen(item)}>
       <FileTypeTile item={item} />
@@ -74,7 +91,6 @@ export default function SquadFiles() {
   const [kind, setKind] = useState('all')
   const [viewing, setViewing] = useState(null)
   const [openWeeks, setOpenWeeks] = useState({})
-  const [weekCount, setWeekCount] = useState(WEEK_STEP)
   const openItem = useOpenItem(setViewing)
 
   const counts = useMemo(() => {
@@ -91,7 +107,11 @@ export default function SquadFiles() {
 
   // Overview: photos on top, then documents and links arranged by week
   const photos = useMemo(() => files.filter((f) => group(f) === 'photo').sort(newestFirst), [files])
-  const weeks = useMemo(() => byWeek(files.filter((f) => group(f) === 'document' || group(f) === 'link')), [files])
+  const weeks = useMemo(() => {
+    const all = byWeek(files.filter((f) => group(f) === 'document' || group(f) === 'link'))
+    const last = all.findLastIndex((g) => g.design >= 0)
+    return last >= 0 ? all.slice(0, last + 1) : all.slice(0, 2)
+  }, [files])
 
   const browsing = kind !== 'all' || query.trim() !== ''
 
@@ -170,29 +190,22 @@ export default function SquadFiles() {
                   </div>
                 )}
 
-                {weeks.slice(0, weekCount).map((w) => {
+                {weeks.map((w) => {
                   const open = openWeeks[w.key]
-                  const extra = w.items.length > WEEK_LIMIT
+                  const kinds = new Set(w.items.map(group))
+                  const seeAll = () => (kinds.size === 1 ? setKind([...kinds][0]) : setOpenWeeks((o) => ({ ...o, [w.key]: !open })))
                   return (
                     <div key={w.key} className="file-section">
                       <div className="file-section-head">
                         <h3>{w.label}</h3>
-                        {extra && (
-                          <button type="button" className="see-all" onClick={() => setOpenWeeks((o) => ({ ...o, [w.key]: !open }))} aria-expanded={!!open}>
-                            {open ? 'Show less' : 'See all'}
-                          </button>
-                        )}
+                        <button type="button" className="see-all" onClick={seeAll}>
+                          {open ? 'Show less' : 'See all'}
+                        </button>
                       </div>
                       {renderItems(open ? w.items : w.items.slice(0, WEEK_LIMIT))}
                     </div>
                   )
                 })}
-
-                {weeks.length > weekCount && (
-                  <button type="button" className="pill-btn pill-outline files-earlier" onClick={() => setWeekCount((c) => c + WEEK_STEP)}>
-                    Earlier weeks
-                  </button>
-                )}
               </>
             )}
 

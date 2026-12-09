@@ -16,18 +16,18 @@ export const members = {
   emma: { name: 'Coach Emma', initials: 'E', nameColour: '#b98500', colour: '#fff2cc', coach: true },
 }
 
-// Shared files seed
+// Shared files seed: week and date set where the Figma design fixes them
 const f = {
   walkPhoto: { id: 'f-walk', kind: 'photo', name: 'Morning squad walk.jpg', src: asset('photo-1.png'), by: 'lena', at: at(0, 10, 12) },
-  couch5k: { id: 'f-c25k', kind: 'link', name: 'Couch to 5K: week-by-week running plan', url: 'https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/', domain: 'nhs.uk', by: 'lena', at: at(1, 18, 20) },
+  couch5k: { id: 'f-c25k', kind: 'link', name: 'Couch to 5K: week-by-week running plan', url: 'https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/', domain: 'nhs.uk', by: 'lena', at: at(1, 18, 20), week: 'Week 15-24 Dec' },
   annaVoice: { id: 'f-voice1', kind: 'audio', name: 'Voice note', seconds: 42, by: 'anna', at: at(1, 19, 2) },
-  mealPlan: { id: 'f-meal', kind: 'document', ext: 'PDF', name: 'Week 5 meal plan.pdf', size: '1.2 MB', by: 'emma', at: at(2, 9, 30) },
+  mealPlan: { id: 'f-meal', kind: 'document', ext: 'PDF', name: 'Week 5 meal plan.pdf', size: '1.2 MB', by: 'emma', at: at(2, 9, 30), week: 'Week 7-14 Dec', date: '10 Jun' },
   lunchPhoto: { id: 'f-lunch', kind: 'photo', name: 'Lunch prep.jpg', src: asset('photo-2.webp'), by: 'maya', at: at(2, 13, 4) },
-  lowImpact: { id: 'f-lowimpact', kind: 'link', name: '15-min low-impact workout at home', url: 'https://www.youtube.com/results?search_query=15+minute+low+impact+workout', domain: 'youtube.com', by: 'emma', at: at(3, 8, 15) },
-  shopping: { id: 'f-shop', kind: 'document', ext: 'PDF', name: 'Shopping list – high protein.pdf', size: '340 KB', by: 'maya', at: at(4, 17, 45) },
+  lowImpact: { id: 'f-lowimpact', kind: 'link', name: '15-min low-impact workout at home', url: 'https://www.youtube.com/results?search_query=15+minute+low+impact+workout', domain: 'youtube.com', by: 'emma', at: at(3, 8, 15), week: 'Week 15-24 Dec' },
+  shopping: { id: 'f-shop', kind: 'document', ext: 'PDF', name: 'Shopping list – high protein.pdf', size: '340 KB', by: 'maya', at: at(4, 17, 45), week: 'Week 7-14 Dec', date: '8 Jun' },
   mealPrep: { id: 'f-prep', kind: 'photo', name: 'Meal prep Sunday.jpg', src: asset('photo-3.webp'), by: 'karim', at: at(5, 11, 20) },
-  recipes: { id: 'f-recipes', kind: 'document', ext: 'DOC', name: 'Squad recipes we love.docx', size: '85 KB', by: 'karim', at: at(6, 20, 10) },
-  breakfasts: { id: 'f-breakfast', kind: 'link', name: '10 high-protein breakfasts under 400 kcal', url: 'https://www.bbcgoodfood.com/recipes/collection/high-protein-breakfast-recipes', domain: 'bbcgoodfood.com', by: 'sophie', at: at(6, 8, 2) },
+  recipes: { id: 'f-recipes', kind: 'document', ext: 'DOC', name: 'Squad recipes we love.docx', size: '85 KB', by: 'karim', at: at(6, 20, 10), week: 'Week 7-14 Dec', date: '5 Jun' },
+  breakfasts: { id: 'f-breakfast', kind: 'link', name: '10 high-protein breakfasts under 400 kcal', url: 'https://www.bbcgoodfood.com/recipes/collection/high-protein-breakfast-recipes', domain: 'bbcgoodfood.com', by: 'sophie', at: at(6, 8, 2), week: 'Week 15-24 Dec' },
   breathing: { id: 'f-breath', kind: 'audio', name: 'Breathing exercise.m4a', seconds: 190, by: 'emma', at: at(8, 7, 30) },
   brisk: { id: 'f-brisk', kind: 'link', name: 'Brisk walking: how to start', url: 'https://www.youtube.com/results?search_query=brisk+walking+for+beginners', domain: 'youtube.com', by: 'paul', at: at(9, 18, 0) },
   mindful: { id: 'f-mindful', kind: 'link', name: 'Mindful eating: a 5-minute practice', url: 'https://www.headspace.com/mindfulness/mindful-eating', domain: 'headspace.com', by: 'paul', at: at(10, 21, 14) },
