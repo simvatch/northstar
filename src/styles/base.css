@@ -97,7 +97,7 @@ a {
   display: flow-root;
 }
 
-/* White rounded screen under the dark status area */
+/* White rounded screen under the black top band */
 .screen {
   position: relative;
   min-height: calc(100dvh - var(--top-gap));
@@ -108,7 +108,8 @@ a {
   overflow-x: clip;
 }
 
-/* Dark status bar: a solid colour so iOS Safari tints the status bar to match */
+/* Black top band pinned over the page: content scrolling up disappears beneath it.
+   It reaches above the viewport so it also covers the area behind the iPhone clock */
 .screen::before,
 .screen::after {
   content: '';
@@ -121,12 +122,12 @@ a {
 }
 
 .screen::before {
-  top: 0;
-  height: var(--top-gap);
+  top: -200px;
+  height: calc(200px + var(--top-gap));
   background-color: var(--black);
 }
 
-/* Fixed sheet corners: content scrolls beneath them */
+/* Rounded sheet corners pinned under the band */
 .screen::after {
   top: var(--top-gap);
   height: var(--radius-sheet);
