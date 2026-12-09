@@ -108,21 +108,31 @@ a {
   overflow-x: clip;
 }
 
-/* Dark status bar and fixed sheet corners: content scrolls beneath them */
-.screen::before {
+/* Dark status bar: a solid colour so iOS Safari tints the status bar to match */
+.screen::before,
+.screen::after {
   content: '';
   position: fixed;
   z-index: 36;
-  top: 0;
   left: 50%;
   transform: translateX(-50%);
   width: min(100vw, 480px);
-  height: calc(var(--top-gap) + var(--radius-sheet));
   pointer-events: none;
+}
+
+.screen::before {
+  top: 0;
+  height: var(--top-gap);
+  background-color: var(--black);
+}
+
+/* Fixed sheet corners: content scrolls beneath them */
+.screen::after {
+  top: var(--top-gap);
+  height: var(--radius-sheet);
   background:
-    linear-gradient(var(--bar), var(--bar)) top / 100% var(--top-gap) no-repeat,
-    radial-gradient(circle at 100% 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--black) var(--radius-sheet)) left bottom / var(--radius-sheet) var(--radius-sheet) no-repeat,
-    radial-gradient(circle at 0 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--black) var(--radius-sheet)) right bottom / var(--radius-sheet) var(--radius-sheet) no-repeat;
+    radial-gradient(circle at 100% 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--black) var(--radius-sheet)) left top / var(--radius-sheet) var(--radius-sheet) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--black) var(--radius-sheet)) right top / var(--radius-sheet) var(--radius-sheet) no-repeat;
 }
 
 .screen-body {
