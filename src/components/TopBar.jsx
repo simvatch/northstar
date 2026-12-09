@@ -4,6 +4,8 @@ import { Img, useToast } from './ui'
 export default function TopBar({ showBell = true, variant = 'yellow' }) {
   const toast = useToast()
   return (
+    <>
+    <div className="status-fill" aria-hidden="true" />
     <header className={`topbar topbar-${variant}`}>
       <button type="button" className="programme-pill" onClick={() => toast('Shape is your only programme for now')} aria-label="Switch programme">
         <Img name="home-logo.png" size={32} className="programme-logo" />
@@ -19,5 +21,6 @@ export default function TopBar({ showBell = true, variant = 'yellow' }) {
         <Img name="account.png" size={34} className="account-avatar" />
       </button>
     </header>
+    </>
   )
 }

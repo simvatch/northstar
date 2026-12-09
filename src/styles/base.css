@@ -108,9 +108,19 @@ a {
   overflow-x: clip;
 }
 
-/* Black top band pinned over the page: content scrolling up disappears beneath it.
-   It reaches above the viewport so it also covers the area behind the iPhone clock */
-.screen::before,
+/* Black top band pinned over the page: a real full-width element touching the top edge,
+   so iOS Safari detects it and paints the area behind the clock the same colour */
+.status-fill {
+  position: fixed;
+  z-index: 36;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--top-gap);
+  background-color: var(--black);
+}
+
+/* Rounded sheet corners pinned under the band */
 .screen::after {
   content: '';
   position: fixed;
@@ -119,16 +129,6 @@ a {
   transform: translateX(-50%);
   width: min(100vw, 480px);
   pointer-events: none;
-}
-
-.screen::before {
-  top: -200px;
-  height: calc(200px + var(--top-gap));
-  background-color: var(--black);
-}
-
-/* Rounded sheet corners pinned under the band */
-.screen::after {
   top: var(--top-gap);
   height: var(--radius-sheet);
   background:
