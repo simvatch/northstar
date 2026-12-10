@@ -19,14 +19,17 @@
   pointer-events: none;
 }
 
-/* Sheet has slid under the clock: white behind it, so iOS tints the status bar white */
-.home-covered .home-status,
-.home-covered .home-hero {
+/* White layer over the band once the sheet slides under the clock */
+.home-status::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background-color: #fff;
+  opacity: 0;
 }
 
-.home-covered .home-waves {
-  visibility: hidden;
+.home-covered .home-status::after {
+  opacity: 1;
 }
 
 /* Floating programme, play and account pills */
