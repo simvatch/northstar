@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { FrankAnimated } from './Frank'
 import { actionIcons } from './frankIcons'
 import { Img, usePresence, useToast } from './ui'
+import { useDragToClose } from '../lib/useDragToClose'
 import { usePersistentState } from '../lib/usePersistentState'
 import { asset } from '../lib/assets'
 
@@ -133,8 +134,6 @@ function FrankChat({ open, rise, onPeek, onClose }) {
   const [typing, setTyping] = useState(false)
   const scroller = useRef(null)
   const timers = useRef([])
-  const sheet = useRef(null)
-  const drag = useRef(null)
   const [settled, setSettled] = useState(false)
   const [dragged, setDragged] = useState(false)
 
@@ -151,42 +150,17 @@ function FrankChat({ open, rise, onPeek, onClose }) {
   }
 
   // Drag the top bar down to close; a short drag springs back
-  const onDragStart = (e) => {
-    if (!settled || closing || e.target.closest('button')) return
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId)
-    } catch {
-      // Pointer already released: the drag still works without capture
-    }
-    drag.current = { start: e.clientY, lastY: e.clientY, lastT: e.timeStamp, v: 0, dy: 0 }
-    sheet.current.style.transition = 'none'
-    onPeek?.(true)
-  }
-  const onDragMove = (e) => {
-    const d = drag.current
-    if (!d) return
-    const dt = e.timeStamp - d.lastT
-    if (dt > 0) d.v = (e.clientY - d.lastY) / dt
-    d.lastY = e.clientY
-    d.lastT = e.timeStamp
-    d.dy = Math.max(0, e.clientY - d.start)
-    sheet.current.style.transform = `translate(-50%, ${d.dy}px)`
-  }
-  const onDragEnd = () => {
-    const d = drag.current
-    if (!d) return
-    drag.current = null
-    const el = sheet.current
-    if (d.dy > 120 || (d.v > 0.5 && d.dy > 16)) {
-      el.style.transition = ''
+  const { ref: sheet, handlers: grab } = useDragToClose({
+    enabled: settled && !closing,
+    transform: (dy) => `translate(-50%, ${dy}px)`,
+    onStart: () => onPeek?.(true),
+    onCancel: () => onPeek?.(false),
+    onClose: () => {
       setDragged(true)
       onClose()
-      return
-    }
-    el.style.transition = 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1)'
-    el.style.transform = ''
-    onPeek?.(false)
-  }
+    },
+  })
+
 
   useEffect(() => {
     const el = scroller.current
@@ -223,7 +197,7 @@ function FrankChat({ open, rise, onPeek, onClose }) {
       onAnimationEnd={(e) => e.target === sheet.current && !closing && setSettled(true)}
       aria-label="Chat with Frank"
     >
-      <header className="frank-chat-head" onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}>
+      <header className="frank-chat-head" {...grab}>
         <span className="frank-chat-tools">
           <button type="button" onClick={() => toast('Chat history is coming soon')} aria-label="Previous chats">
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">

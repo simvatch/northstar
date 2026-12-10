@@ -594,6 +594,14 @@ a {
   animation: slide-down var(--smart) forwards;
 }
 
+/* Handle and title: drag down to close */
+.sheet-grab {
+  margin: -10px calc(-1 * var(--pad)) 0;
+  padding: 10px var(--pad) 0;
+  touch-action: none;
+  cursor: grab;
+}
+
 .sheet-handle {
   width: 40px;
   height: 5px;

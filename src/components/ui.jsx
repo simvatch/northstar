@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { asset } from '../lib/assets'
 import { members } from '../data/squad'
 import { squirclePath } from '../lib/squircle'
+import { DRAG_SPRING, useDragToClose } from '../lib/useDragToClose'
 
 // Tintable icon drawn from an SVG asset
 export function MaskIcon({ name, size = 20, className = '' }) {
@@ -86,6 +87,14 @@ export function usePresence(value, ms = 300) {
 // Bottom sheet
 export function Sheet({ open, onClose, title, children }) {
   const [shown, closing] = usePresence(open)
+  const backdrop = useRef(null)
+  const [settled, setSettled] = useState(false)
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) setSettled(false)
+  }
+
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -93,12 +102,36 @@ export function Sheet({ open, onClose, title, children }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
+  // Backdrop fades with the drag and returns if the sheet springs back
+  const { ref: panel, handlers: grab } = useDragToClose({
+    enabled: settled && !closing,
+    onClose,
+    onDrag: (dy) => {
+      backdrop.current.style.transition = 'none'
+      backdrop.current.style.opacity = String(1 - Math.min(dy / panel.current.offsetHeight, 1))
+    },
+    onCancel: () => {
+      backdrop.current.style.transition = `opacity 300ms ${DRAG_SPRING}`
+      backdrop.current.style.opacity = ''
+    },
+  })
+
   if (!shown) return null
   return createPortal(
-    <div className={`sheet-backdrop ${closing ? 'closing' : ''}`} onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <div className="sheet-handle" />
-        {title && <h2 className="sheet-title">{title}</h2>}
+    <div ref={backdrop} className={`sheet-backdrop ${closing ? 'closing' : ''}`} onClick={onClose}>
+      <div
+        ref={panel}
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+        onAnimationEnd={(e) => e.target === panel.current && !closing && setSettled(true)}
+      >
+        <div className="sheet-grab" {...grab}>
+          <div className="sheet-handle" />
+          {title && <h2 className="sheet-title">{title}</h2>}
+        </div>
         {children}
       </div>
     </div>,
