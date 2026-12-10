@@ -19,11 +19,13 @@
   pointer-events: none;
 }
 
-.home-status-covered {
+/* Sheet has slid under the clock: white behind it, so iOS tints the status bar white */
+.home-covered .home-status,
+.home-covered .home-hero {
   background-color: #fff;
 }
 
-.home-status-covered .home-waves {
+.home-covered .home-waves {
   visibility: hidden;
 }
 

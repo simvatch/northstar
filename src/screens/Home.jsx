@@ -242,8 +242,8 @@ export default function Home() {
   const waves = { backgroundImage: `url("${asset('home-waves.svg')}")` }
 
   return (
-    <main className="home">
-      <div className={`home-status ${covered ? 'home-status-covered' : ''}`} ref={bandRef} aria-hidden="true">
+    <main className={`home ${covered ? 'home-covered' : ''}`}>
+      <div className="home-status" ref={bandRef} aria-hidden="true">
         <div className="home-waves" style={waves} />
       </div>
       <header className="home-top">
