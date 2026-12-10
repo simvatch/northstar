@@ -117,7 +117,7 @@ function FrankSign({ typing }) {
 }
 
 // Full-screen chat with Frank
-function FrankChat({ open, onClose }) {
+function FrankChat({ open, rise, onClose }) {
   const [shown, closing] = usePresence(open)
   const toast = useToast()
   const [messages, setMessages] = usePersistentState('frank-chat', seedChat)
@@ -157,7 +157,7 @@ function FrankChat({ open, onClose }) {
   const lastFrank = messages.map((m) => m.from).lastIndexOf('frank')
 
   return createPortal(
-    <section className={`frank-chat ${closing ? 'closing' : ''}`} aria-label="Chat with Frank">
+    <section className={`frank-chat ${rise ? 'frank-chat-rise' : ''} ${closing ? 'closing' : ''}`} aria-label="Chat with Frank">
       <header className="frank-chat-head">
         <span className="frank-chat-tools">
           <button type="button" onClick={() => toast('Chat history is coming soon')} aria-label="Previous chats">
@@ -240,6 +240,7 @@ function FrankChat({ open, onClose }) {
 export function FrankProvider({ children }) {
   const [panelOpen, setPanelOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
+  const [chatRise, setChatRise] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const toast = useToast()
@@ -266,8 +267,10 @@ export function FrankProvider({ children }) {
     closedAt.current = Date.now()
     setPanelOpen(false)
   }, [])
-  const openChat = useCallback(() => {
+  // Open the chat; { rise: true } slides it up from the bottom instead of fading in
+  const openChat = useCallback((options) => {
     setPanelOpen(false)
+    setChatRise(Boolean(options?.rise))
     setChatOpen(true)
   }, [])
   const closeChat = useCallback(() => setChatOpen(false), [])
@@ -282,7 +285,7 @@ export function FrankProvider({ children }) {
   return (
     <FrankContext.Provider value={{ panelOpen, chatOpen, openPanel, openChat }}>
       {children}
-      <FrankChat open={chatOpen} onClose={closeChat} />
+      <FrankChat open={chatOpen} rise={chatRise} onClose={closeChat} />
       <FrankPanel open={panelOpen} onClose={closePanel} onAction={onAction} />
     </FrankContext.Provider>
   )

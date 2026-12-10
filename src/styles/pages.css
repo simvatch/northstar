@@ -143,6 +143,27 @@
   animation: fade-out var(--smart) forwards;
 }
 
+/* Chat opened from the message bar: slides up like a sheet */
+.frank-chat-rise {
+  animation: chat-rise 450ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.frank-chat-rise.closing {
+  animation: chat-rise-out 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes chat-rise {
+  from {
+    transform: translate(-50%, 100%);
+  }
+}
+
+@keyframes chat-rise-out {
+  to {
+    transform: translate(-50%, 100%);
+  }
+}
+
 .frank-chat-head {
   flex: none;
   display: flex;

@@ -298,7 +298,7 @@ export default function Home() {
           <Tasks toast={toast} />
         </div>
         <Journey toast={toast} />
-        <button type="button" className="ask-frank" onClick={openChat} aria-label="Message Frank">
+        <button type="button" className="ask-frank" onClick={() => openChat({ rise: true })} aria-label="Message Frank">
           <span>Message</span>
           <Img name="home-microphone.svg" size={16} />
           <Img name="home-plus-circle.svg" size={24} />
