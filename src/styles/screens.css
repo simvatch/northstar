@@ -19,17 +19,13 @@
   pointer-events: none;
 }
 
-/* White layer over the band once the sheet slides under the clock */
-.home-status::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+/* Sheet has slid under the clock: a separate white band, and the hidden hero stops pinning, so iOS re-reads the top colour */
+.home-status-white {
   background-color: #fff;
-  opacity: 0;
 }
 
-.home-covered .home-status::after {
-  opacity: 1;
+.home-covered .home-hero {
+  position: relative;
 }
 
 /* Floating programme, play and account pills */

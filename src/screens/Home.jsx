@@ -243,9 +243,13 @@ export default function Home() {
 
   return (
     <main className={`home ${covered ? 'home-covered' : ''}`}>
-      <div className="home-status" ref={bandRef} aria-hidden="true">
-        <div className="home-waves" style={waves} />
-      </div>
+      {covered ? (
+        <div key="white" className="home-status home-status-white" ref={bandRef} aria-hidden="true" />
+      ) : (
+        <div key="yellow" className="home-status" ref={bandRef} aria-hidden="true">
+          <div className="home-waves" style={waves} />
+        </div>
+      )}
       <header className="home-top">
         <div className="home-top-left">
           <button type="button" className="home-programme" onClick={() => toast('Shape is your only programme for now')} aria-label="Switch programme">
