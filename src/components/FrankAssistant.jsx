@@ -241,6 +241,7 @@ export function FrankProvider({ children }) {
   const [panelOpen, setPanelOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
   const [chatRise, setChatRise] = useState(false)
+  const chatFromPanel = useRef(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const toast = useToast()
@@ -267,16 +268,20 @@ export function FrankProvider({ children }) {
     closedAt.current = Date.now()
     setPanelOpen(false)
   }, [])
-  // Open the chat; { rise: true } slides it up from the bottom instead of fading in
+  // Open the chat; { rise: true } slides it up from the bottom, { fromPanel: true } returns to the panel on close
   const openChat = useCallback((options) => {
     setPanelOpen(false)
     setChatRise(Boolean(options?.rise))
+    chatFromPanel.current = Boolean(options?.fromPanel)
     setChatOpen(true)
   }, [])
-  const closeChat = useCallback(() => setChatOpen(false), [])
+  const closeChat = useCallback(() => {
+    setChatOpen(false)
+    if (chatFromPanel.current) setPanelOpen(true)
+  }, [])
 
   const onAction = (a) => {
-    if (a.id === 'frank') return openChat()
+    if (a.id === 'frank') return openChat({ fromPanel: true })
     setPanelOpen(false)
     if (a.to) return navigate(a.to)
     toast(`${a.label} is coming soon`)
