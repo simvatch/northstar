@@ -597,34 +597,36 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-  gap: 8px;
-  min-height: 220px;
-  padding: 20px;
+  gap: min(8px, 2.036vw);
+  min-height: min(220px, 55.98vw);
+  padding: min(20px, 5.089vw);
   border-radius: var(--radius-card);
   background-size: cover;
   background-position: center;
   color: #fff;
   text-align: left;
+  container-type: inline-size;
 }
 
+/* Text sized from the card's width (313px inside the padding in Figma), so it keeps its share of the photo */
 .picked-tag {
-  padding: 4px 10px;
+  padding: min(4px, 1.278cqw) min(10px, 3.195cqw);
   border-radius: 200px;
   background: var(--yellow);
   color: var(--black);
-  font-size: 10px;
+  font-size: min(10px, 3.195cqw);
   font-weight: 700;
   letter-spacing: 0.4px;
 }
 
 .picked-title {
-  font-size: 18px;
+  font-size: min(18px, 5.751cqw);
   font-weight: 700;
   line-height: 1.25;
 }
 
 .picked-meta {
-  font-size: 12px;
+  font-size: min(12px, 3.834cqw);
 }
 
 .guide-grid {

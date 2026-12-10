@@ -614,8 +614,8 @@
 .task {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: min(12px, 3.053vw);
+  padding: 12px min(14px, 3.562vw);
   background: #fff;
   border: 1px solid #e4e4e7;
   border-radius: 72px;
@@ -655,8 +655,8 @@
 .task-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 10px;
+  gap: min(8px, 2.036vw);
+  font-size: min(10px, 2.545vw);
   line-height: normal;
   white-space: nowrap;
 }
@@ -671,11 +671,11 @@
 }
 
 .task-meta .task-time-small {
-  font-size: 8px;
+  font-size: min(8px, 2.036vw);
 }
 
 .task-title {
-  font-size: 12px;
+  font-size: min(12px, 3.053vw);
   font-weight: 500;
   line-height: 1.25;
   color: #181415;
@@ -690,11 +690,11 @@
 .task-start {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: min(6px, 1.527vw);
+  padding: 8px min(12px, 3.053vw);
   background: #181415;
   border-radius: 200px;
-  font-size: 12px;
+  font-size: min(12px, 3.053vw);
   font-weight: 700;
   line-height: normal;
   color: #fff;
