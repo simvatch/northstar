@@ -58,6 +58,16 @@ function sample(d, n, closed, ox, oy) {
   return pts
 }
 
+// Round pupil as a closed path in the pose frame
+const circlePath = ([x, y, r]) => `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`
+
+// Both irises as point outlines, left eye first, so round pupils can morph into squints
+function irisShapes(p) {
+  const shapes = p.squint ? p.squint.map((d) => sample(d, CLOSED, true, p.ox, p.oy)) : p.pupils.map((c) => sample(circlePath(c), CLOSED, true, 0, 0))
+  const midX = (pts) => pts.reduce((sum, [x]) => sum + x, 0) / pts.length
+  return shapes.sort((a, b) => midX(a) - midX(b))
+}
+
 // Turn each pose into numbers that can be blended
 const prepared = {}
 function prepare(set) {
@@ -65,7 +75,7 @@ function prepare(set) {
   prepared[set] = poses[set].map((p) => ({
     ...p,
     eye: sample(p.eye, CLOSED, true, p.ox, p.oy),
-    squint: p.squint && p.squint.map((d) => sample(d, CLOSED, true, p.ox, p.oy)),
+    irises: irisShapes(p),
     mouth: sample(p.mouth, OPEN, false, p.ox, p.oy),
   }))
   return prepared[set]
@@ -73,24 +83,14 @@ function prepare(set) {
 
 const lerp = (a, b, t) => a + (b - a) * t
 const lerpList = (a, b, t) => a.map((v, i) => lerp(v, b[i], t))
-const clamp = (v) => Math.min(1, Math.max(0, v))
 const toPath = (pts, closed) => 'M' + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L') + (closed ? 'Z' : '')
 
 // Blend two poses at spring progress t
 function blend(a, b, t) {
-  const pick = (key) => {
-    if (a[key] && b[key]) return { from: a[key], to: b[key], opacity: 1 }
-    if (a[key]) return { from: a[key], to: a[key], opacity: clamp(1 - t) }
-    if (b[key]) return { from: b[key], to: b[key], opacity: clamp(t) }
-    return null
-  }
-  const pupils = pick('pupils')
-  const squint = pick('squint')
   return {
     body: lerpList(a.body, b.body, t),
     eye: toPath(a.eye.map((p, i) => lerpList(p, b.eye[i], t)), true),
-    pupils: pupils && { opacity: pupils.opacity, list: pupils.from.map((p, i) => lerpList(p, pupils.to[i], t)) },
-    squint: squint && { opacity: squint.opacity, list: squint.from.map((s, i) => toPath(s.map((p, j) => lerpList(p, squint.to[i][j], t)), true)) },
+    irises: a.irises.map((shape, i) => toPath(shape.map((p, j) => lerpList(p, b.irises[i][j], t)), true)),
     mouth: toPath(a.mouth.map((p, i) => lerpList(p, b.mouth[i], t)), false),
     mouthOpacity: lerp(a.mouthOpacity, b.mouthOpacity, t),
   }
@@ -108,16 +108,7 @@ function paint(el, f, base, rect) {
   el.body.setAttribute('height', rect[3] * sy)
   el.eye.setAttribute('d', f.eye)
   el.eyeMask.setAttribute('d', f.eye)
-  el.pupils.style.opacity = f.pupils ? f.pupils.opacity : 0
-  if (f.pupils) {
-    f.pupils.list.forEach(([x, y, r], i) => {
-      el.pupil[i].setAttribute('cx', x)
-      el.pupil[i].setAttribute('cy', y)
-      el.pupil[i].setAttribute('r', r)
-    })
-  }
-  el.squints.style.opacity = f.squint ? f.squint.opacity : 0
-  if (f.squint) f.squint.list.forEach((d, i) => el.squint[i].setAttribute('d', d))
+  f.irises.forEach((d, i) => el.iris[i].setAttribute('d', d))
   el.mouth.setAttribute('d', f.mouth)
   el.mouth.setAttribute('opacity', f.mouthOpacity)
 }
@@ -127,7 +118,7 @@ const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)
 // Frank drawn from the Figma poses, looping through the prototype animation
 export function FrankAnimated({ set = 'side', start = 0, viewBox, width, height, className = '' }) {
   const id = useId().replace(/:/g, '')
-  const refs = useRef({ pupil: [], squint: [] })
+  const refs = useRef({ iris: [] })
   const first = poses[set][start]
 
   useEffect(() => {
@@ -180,14 +171,8 @@ export function FrankAnimated({ set = 'side', start = 0, viewBox, width, height,
       <image ref={(n) => (r.body = n)} href={asset(bodies[set].file)} preserveAspectRatio="none" />
       <path ref={(n) => (r.eye = n)} fill="white" />
       <g mask={`url(#m${id})`}>
-        <g ref={(n) => (r.pupils = n)}>
-          <circle ref={(n) => (r.pupil[0] = n)} fill="black" />
-          <circle ref={(n) => (r.pupil[1] = n)} fill="black" />
-        </g>
-        <g ref={(n) => (r.squints = n)}>
-          <path ref={(n) => (r.squint[0] = n)} fill="black" />
-          <path ref={(n) => (r.squint[1] = n)} fill="black" />
-        </g>
+        <path ref={(n) => (r.iris[0] = n)} fill="black" />
+        <path ref={(n) => (r.iris[1] = n)} fill="black" />
       </g>
       <path ref={(n) => (r.mouth = n)} strokeWidth={first.mouthWidth} strokeLinecap="round" stroke="#920000" />
     </svg>

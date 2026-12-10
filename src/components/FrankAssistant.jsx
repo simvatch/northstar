@@ -249,6 +249,13 @@ export function FrankProvider({ children }) {
     setChatOpen(false)
   }, [pathname])
 
+  // Stop the page behind Frank from scrolling while his panel or chat is open
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('scroll-locked', panelOpen || chatOpen)
+    return () => root.classList.remove('scroll-locked')
+  }, [panelOpen, chatOpen])
+
   // Ignore taps on Frank just after the panel closes, since the close button sits on top of him
   const closedAt = useRef(0)
   const openPanel = useCallback(() => {

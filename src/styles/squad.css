@@ -1221,8 +1221,6 @@
   align-items: flex-start;
   gap: 10px;
   padding: 14px;
-  border-radius: 20px;
-  background: var(--beige);
 }
 
 .files-info p {

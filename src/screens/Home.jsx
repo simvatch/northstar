@@ -1,105 +1,287 @@
+import { useEffect, useRef, useState } from 'react'
 import { Img, useToast } from '../components/ui'
 import { asset } from '../lib/assets'
-import Frank from '../components/Frank'
+import Frank, { FrankAnimated } from '../components/Frank'
+import { useFrank } from '../components/FrankAssistant'
 
-const quickActions = [
-  { label: 'Book now', icon: 'home-book.webp' },
-  { label: 'Recipe', icon: 'home-recipe.webp' },
+const periods = ['1M', '3M', 'All']
+
+const axisY = [
+  { label: '110', top: 16 },
+  { label: '100', top: 59 },
+  { label: '90', top: 102 },
 ]
 
-const reads = [
-  { date: 'Monday, Jan 15, 2025', type: 'Guide', title: 'Why should I care about my BMI level?', image: 'read-1.png' },
-  { date: 'Tuesday, Jan 9, 2025', type: 'Tutorial', title: 'Effective ways to stay consistent with weight loss', image: 'read-2.png' },
+const axisX = [
+  { label: 'Dec', left: 28 },
+  { label: 'Jan', left: 115 },
+  { label: 'Feb', left: 210 },
+  { label: 'Mar', left: 295 },
 ]
 
-// Next step card
-function NextStep({ onAction }) {
+const stats = [
+  { label: 'Waist', value: '−9 cm' },
+  { label: 'Last 4 weeks', value: '−6.5 kg' },
+  { label: 'Weigh-ins', value: '14' },
+]
+
+const tasks = [
+  { cat: 'TRACK', time: '1 min', title: 'Log your weight', done: true },
+  { cat: 'NUTRITION', time: '1 min', title: 'Rate your breakfast', done: true },
+  { cat: 'ACTIVITY', time: 'Video · 10 min', title: '10-min seated strength', active: true },
+  { cat: 'LEARN', time: 'Article · 4 min', title: 'Why protein matters on your treatment', small: true },
+]
+
+const path = [
+  { week: 'W3', left: 0, state: 'done' },
+  { link: 'done', left: 37.38 },
+  { week: 'W4', left: 66.75, state: 'done' },
+  { link: 'done', left: 104.13 },
+  { week: 'W5', left: 133.5, state: 'current', level: 5 },
+  { link: 'todo', left: 180.88 },
+  { week: 'W6', left: 210.25, state: 'locked' },
+  { link: 'todo', left: 247.63 },
+  { week: 'W7', left: 277, state: 'locked' },
+]
+
+// Weight stats card
+function StatsCard({ toast }) {
+  const [period, setPeriod] = useState('3M')
   return (
-    <article className="next-step">
-      <span className="next-step-bar" />
-      <div className="next-step-body">
-        <div className="next-step-head">
-          <span className="eyebrow">Your next step</span>
-          <Img name="info.svg" size={24} />
+    <article className="stats-card">
+      <div className="stats-top">
+        <div className="stats-head">
+          <div className="stats-current">
+            <p className="stats-label">
+              <span className="stats-eyebrow">Your stats</span>
+              <button type="button" className="stats-more" onClick={() => toast('Opening your stats…')}>See more »</button>
+            </p>
+            <p className="stats-value">
+              92<span className="stats-dot">.</span>4<span className="stats-space"> </span><span className="stats-unit">kg</span>
+            </p>
+          </div>
+          <div className="period" role="tablist" aria-label="Chart period">
+            {periods.map((p) => (
+              <button key={p} type="button" role="tab" aria-selected={period === p} className={`period-btn ${period === p ? 'period-on' : ''}`} onClick={() => setPeriod(p)}>
+                {p}
+              </button>
+            ))}
+          </div>
         </div>
-        <p className="next-step-text">An initial medical consultation can be booked.</p>
-        <button type="button" className="pill-btn pill-dark" onClick={onAction}>
-          Book your first consultation
+        <div className="weight-chart" aria-label="Weight trend from 110 kg in December towards the 90 kg goal">
+          <Img name="home-weight-plot.svg" className="weight-plot" />
+          {axisY.map((a) => (
+            <span key={a.label} className="chart-label" style={{ left: 0, top: a.top }}>{a.label}</span>
+          ))}
+          <span className="chart-label chart-goal" style={{ left: 34, top: 93 }}>Goal 90 kg</span>
+          <span className="chart-label chart-dose" style={{ left: 195, top: 12 }}>Dose ↑</span>
+          {axisX.map((a) => (
+            <span key={a.label} className="chart-label" style={{ left: a.left, top: 117 }}>{a.label}</span>
+          ))}
+        </div>
+      </div>
+      <div className="stats-tiles">
+        {stats.map((s) => (
+          <div key={s.label} className="stats-tile">
+            <span>{s.label}</span>
+            <strong>{s.value}</strong>
+          </div>
+        ))}
+      </div>
+      <div className="stats-actions">
+        <button type="button" className="stats-action" onClick={() => toast('Log weight coming soon')}>
+          <Img name="home-gauge.svg" size={20} />
+          Log weight
+        </button>
+        <button type="button" className="stats-action" onClick={() => toast('Log food coming soon')}>
+          <Img name="home-fork-knife.svg" size={20} />
+          Log Food
         </button>
       </div>
     </article>
   )
 }
 
+// Streak banner with animated glow
+function StreakBanner() {
+  return (
+    <div className="streak">
+      <div className="streak-glow" aria-hidden="true">
+        <span className="streak-swirl" />
+      </div>
+      <div className="streak-card">
+        <div className="streak-texts">
+          <p className="streak-title">Nice work, John!</p>
+          <p className="streak-sub">1 more task for a 3-day streak</p>
+        </div>
+        <span className="streak-frank" aria-hidden="true">
+          <FrankAnimated set="front" viewBox="0 0 127.76 95" width={63.598} height={47.291} />
+        </span>
+        <Img name="home-banner-tail.svg" className="streak-tail" />
+      </div>
+    </div>
+  )
+}
+
+// Today's tasks list
+function Tasks({ toast }) {
+  return (
+    <section className="whats-next">
+      <div className="whats-next-top">
+        <div className="whats-next-head">
+          <h2>What’s next</h2>
+          <span className="count-chip">2 / 4 done</span>
+        </div>
+        <article className="next-card">
+          <span className="next-card-bar" />
+          <div className="next-card-body">
+            <div>
+              <div className="next-card-head">
+                <span className="next-card-eyebrow">Your next step</span>
+                <Img name="home-info.svg" size={24} />
+              </div>
+              <p className="next-card-text">An initial medical consultation can be booked.</p>
+            </div>
+            <button type="button" className="next-card-btn" onClick={() => toast('Opening consultation booking…')}>
+              Book consultation
+            </button>
+          </div>
+        </article>
+      </div>
+      <ul className="task-list">
+        {tasks.map((t) => (
+          <li key={t.title} className={`task ${t.done ? 'task-done' : ''} ${t.active ? 'task-active' : ''}`}>
+            <span className="task-circle">{t.done && <Img name="home-task-check.svg" size={14} />}</span>
+            <div className="task-texts">
+              <p className="task-meta">
+                <strong>{t.cat}</strong>
+                <span className={t.small ? 'task-time-small' : ''}>{t.time}</span>
+              </p>
+              <p className="task-title">{t.title}</p>
+            </div>
+            {t.active && (
+              <button type="button" className="task-start" onClick={() => toast('Starting your session…')}>
+                <Img name="home-task-play.svg" size={10} />
+                Start
+              </button>
+            )}
+            {t.small && (
+              <button type="button" className="task-open" onClick={() => toast('Opening article…')} aria-label={`Open ${t.title}`}>
+                <Img name="home-task-chevron.svg" size={18} />
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+// Journey teaser with mini path
+function Journey({ toast }) {
+  return (
+    <section className="journey">
+      <div className="journey-head">
+        <div>
+          <h2>Your journey</h2>
+          <p>Week 5 of 26 · Level 5</p>
+        </div>
+        <span className="journey-chip">3 actions to Level 6</span>
+      </div>
+      <div className="journey-path">
+        {path.map((p) =>
+          p.link ? (
+            <span key={p.left} className={`journey-link journey-link-${p.link}`} style={{ left: p.left }} />
+          ) : (
+            <div key={p.week} className={`journey-step journey-${p.state}`} style={{ left: p.left }}>
+              <span className="journey-circle">
+                {p.state === 'done' && <Img name="home-journey-check.svg" size={16} />}
+                {p.state === 'locked' && <Img name="home-journey-lock.svg" size={14} />}
+                {p.level}
+              </span>
+              <span className="journey-week">{p.week}</span>
+            </div>
+          ),
+        )}
+      </div>
+      <button type="button" className="journey-btn" onClick={() => toast('Your journey is coming soon')}>
+        See what’s coming
+      </button>
+    </section>
+  )
+}
+
 export default function Home() {
   const toast = useToast()
+  const { openChat } = useFrank()
+  const sheetRef = useRef(null)
+  const bandRef = useRef(null)
+  const [covered, setCovered] = useState(false)
+
+  // Turn the status band white once the sheet slides under it
+  useEffect(() => {
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const sheet = sheetRef.current
+      const band = bandRef.current
+      if (sheet && band) setCovered(sheet.getBoundingClientRect().top <= band.offsetHeight)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+  const waves = { backgroundImage: `url("${asset('home-waves.svg')}")` }
 
   return (
     <main className="home">
-      <section className="home-hero" style={{ backgroundImage: `url("${asset('home-bg.svg')}")` }}>
-        <header className="home-header">
-          <button type="button" className="programme-pill" onClick={() => toast('Shape is your only programme for now')} aria-label="Switch programme">
-            <Img name="home-logo.png" size={32} className="programme-logo" />
+      <div className={`home-status ${covered ? 'home-status-covered' : ''}`} ref={bandRef} aria-hidden="true">
+        <div className="home-waves" style={waves} />
+      </div>
+      <header className="home-top">
+        <div className="home-top-left">
+          <button type="button" className="home-programme" onClick={() => toast('Shape is your only programme for now')} aria-label="Switch programme">
+            <Img name="home-logo.png" size={32} className="home-programme-logo" />
             <Img name="chevron-down.svg" size={24} />
           </button>
-          <button type="button" className="account-pill" onClick={() => toast('You have 3 new notifications')} aria-label="Notifications and account">
-            <span className="bell">
-              <Img name="bell.svg" size={23} />
-              <span className="badge">3</span>
-            </span>
-            <Img name="account.png" size={34} className="account-avatar" />
+          <button type="button" className="home-play" onClick={() => toast('Playing intro video…')}>
+            <Img name="play.svg" size={17.778} />
+            Play
           </button>
-        </header>
-
-        <div className="intro-card">
-          <div className="intro-copy">
-            <h1>Intro to your Qare Shape programme</h1>
-            <button type="button" className="pill-btn pill-light intro-play" onClick={() => toast('Playing intro video…')}>
-              <Img name="play.svg" size={18} />
-              Play
-            </button>
-          </div>
-          <div className="intro-photo">
-            <Img name="home-hero.webp" />
-          </div>
         </div>
+        <button type="button" className="home-account" onClick={() => toast('You have 3 new notifications')} aria-label="Notifications and account">
+          <Img name="home-bell.svg" size={20} />
+          <span className="home-avatar">
+            <Img name="home-avatar.png" />
+          </span>
+          <span className="home-badge">3</span>
+        </button>
+      </header>
 
-        <div className="quick-actions">
-          {quickActions.map((a) => (
-            <button key={a.label} type="button" className={`quick-action ${a.wide ? 'quick-action-wide' : ''}`} onClick={() => toast(`${a.label.trim()} coming soon`)}>
-              <Img name={a.icon} size={32} />
-              <span>{a.label}</span>
-            </button>
-          ))}
-        </div>
+      <section className="home-hero">
+        <div className="home-waves" style={waves} />
+        <StatsCard toast={toast} />
       </section>
 
-      <section className="home-sheet">
-        <div className="next-steps">
-          <NextStep onAction={() => toast('Opening consultation booking…')} />
-          <NextStep onAction={() => toast('Opening consultation booking…')} />
+      <section className="home-sheet" ref={sheetRef}>
+        <div className="home-sheet-top">
+          <StreakBanner />
+          <Tasks toast={toast} />
         </div>
-
-        <div className="section">
-          <h2 className="section-title home-reads-title">Helpful reads</h2>
-          <div className="carousel">
-            {reads.map((r) => (
-              <article key={r.title} className="read-card">
-                <Img name={r.image} className="read-cover" />
-                <div className="read-body">
-                  <p className="read-meta">
-                    {r.date} <span>·</span> {r.type}
-                  </p>
-                  <h3>{r.title}</h3>
-                  <button type="button" className="pill-btn pill-outline read-btn" onClick={() => toast('Opening article…')}>
-                    Read article
-                    <Img name="chevron-right.svg" size={13} />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+        <Journey toast={toast} />
+        <button type="button" className="ask-frank" onClick={openChat} aria-label="Message Frank">
+          <span>Message</span>
+          <Img name="home-microphone.svg" size={16} />
+          <Img name="home-plus-circle.svg" size={24} />
+        </button>
       </section>
 
       <Frank />

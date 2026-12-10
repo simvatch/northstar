@@ -38,6 +38,11 @@ html {
   background: var(--black);
 }
 
+html.scroll-locked,
+html.scroll-locked body {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   font-family: var(--font);
@@ -354,6 +359,20 @@ a {
   position: relative;
 }
 
+/* Shadow behind a smoothed box: a plain box-shadow layer, cheaper on iOS than a drop-shadow filter */
+.squircle-shadow {
+  position: relative;
+}
+
+.squircle-shadow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--shadow-radius, 28px);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
 .squircle-stroke {
   position: absolute;
   inset: 0;
@@ -409,7 +428,7 @@ a {
 }
 
 .page-title {
-  font-size: 28px;
+  font-size: min(28px, 7.125vw);
   font-weight: 700;
   letter-spacing: -1px;
 }

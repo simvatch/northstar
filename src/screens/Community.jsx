@@ -13,7 +13,7 @@ const seedTopics = [
 // One topic row
 function Topic({ topic, onOpen }) {
   return (
-    <div className="topic-shadow">
+    <div className="squircle-shadow topic-shadow">
     <Squircle as="button" type="button" radius={28} stroke="#ededed" className="topic topic-smooth" onClick={onOpen}>
       <span className="topic-icon" style={{ background: topic.bg }}>
         {topic.icon ? <Img name={topic.icon} size={48} /> : <span className="topic-emoji">💬</span>}
@@ -72,7 +72,7 @@ export default function Community() {
             </button>
           </div>
 
-          <div className="event-banner-shadow">
+          <div className="squircle-shadow event-banner-shadow">
           <Squircle as="article" radius={44} stroke="rgba(0, 0, 0, 0.07)" className="event-banner" style={{ backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.75) 68.479%), url("${asset('banner.webp')}")` }}>
             <div className="event-info">
               <p className="event-date">Saturday, 12 February · 10:00 AM</p>
@@ -121,7 +121,7 @@ export default function Community() {
 
         <section className="section">
           <h2 className="section-title">Need to talk to someone?</h2>
-          <div className="talk-shadow">
+          <div className="squircle-shadow talk-shadow">
           <Squircle as="button" type="button" radius={28} stroke="#f2eeee" className="talk-card" onClick={() => toast('Opening clinician chat…')}>
             <span className="talk-icon">
               <Img name="stethoscope-32.svg" size={32} />
@@ -133,7 +133,7 @@ export default function Community() {
             <Img name="caret-right.svg" size={16} />
           </Squircle>
           </div>
-          <div className="talk-shadow">
+          <div className="squircle-shadow talk-shadow">
           <Squircle as="button" type="button" radius={28} stroke="#f2eeee" className="talk-card" onClick={() => toast('Opening customer service…')}>
             <span className="talk-icon">
               <Img name="headset.svg" size={32} />

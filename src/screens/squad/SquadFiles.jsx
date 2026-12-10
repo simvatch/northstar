@@ -18,6 +18,9 @@ const group = (item) => (item.kind === 'video' ? 'photo' : item.kind)
 // Rows shown per week before See all
 const WEEK_LIMIT = 3
 
+// Photos left out of the "+N" count: 24 photos show +18, as in Figma
+const PHOTO_COUNTED = 6
+
 // Weeks fixed by the Figma design, in design order, with the December days they cover
 const DESIGN_WEEKS = [
   { label: 'Week 7-14 Dec', month: 11, from: 7, to: 14 },
@@ -177,7 +180,7 @@ export default function SquadFiles() {
                     </div>
                     <div className="photo-grid">
                       {photos.slice(0, 3).map((p, i) => {
-                        const hidden = photos.length - 3
+                        const hidden = photos.length - PHOTO_COUNTED
                         const more = i === 2 && hidden > 0
                         return (
                           <button key={p.id} type="button" className="photo-tile" onClick={() => (more ? setKind('photo') : openItem(p))} aria-label={more ? `See ${hidden} more photos` : `${p.name} from ${sender(p)}`}>
