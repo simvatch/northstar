@@ -146,9 +146,8 @@
 .home-hero {
   position: sticky;
   top: 0;
-  height: calc(var(--top-gap) + 472px);
   margin-bottom: -48px;
-  padding: calc(var(--top-gap) + 66px) var(--pad) 0;
+  padding: calc(var(--top-gap) + 66px) var(--pad) calc(21px + 48px);
   background-color: #ffcc42;
   overflow: hidden;
 }
@@ -181,7 +180,7 @@
   display: flex;
   flex-direction: column;
   width: calc(100% - 18px);
-  height: 177px;
+  margin-bottom: max(-12px, -3.053vw);
 }
 
 .stats-top > * {
@@ -197,14 +196,14 @@
 .stats-current {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: min(6px, 1.527vw);
 }
 
 .stats-label {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  font-size: 10px;
+  gap: min(6px, 1.527vw);
+  font-size: min(10px, 2.545vw);
   white-space: nowrap;
 }
 
@@ -217,7 +216,7 @@
 }
 
 .stats-more {
-  font-size: 10px;
+  font-size: min(10px, 2.545vw);
   font-weight: 400;
   line-height: normal;
   letter-spacing: -0.1px;
@@ -225,7 +224,7 @@
 }
 
 .stats-value {
-  font-size: 29.975px;
+  font-size: min(29.975px, 7.627vw);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.5995px;
@@ -238,27 +237,27 @@
 }
 
 .stats-space {
-  font-size: 16.237px;
+  font-size: min(16.237px, 4.131vw);
 }
 
 .stats-unit {
-  font-size: 12.49px;
+  font-size: min(12.49px, 3.178vw);
   letter-spacing: -0.2498px;
   color: #898990;
 }
 
 .period {
   display: flex;
-  gap: 2px;
-  padding: 3px;
+  gap: min(2px, 0.509vw);
+  padding: min(3px, 0.763vw);
   background: #f6f2f2;
   border-radius: 200px;
 }
 
 .period-btn {
-  padding: 5px 10px;
+  padding: min(5px, 1.272vw) min(10px, 2.545vw);
   border-radius: 200px;
-  font-size: 11px;
+  font-size: min(11px, 2.799vw);
   font-weight: 700;
   line-height: normal;
   color: #71717a;
@@ -271,36 +270,26 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
+/* Plot and labels in one drawing, so the whole chart scales to fit the card */
 .weight-chart {
-  position: relative;
-  height: 140px;
+  display: block;
+  width: 100%;
+  height: auto;
   overflow: hidden;
 }
 
-.weight-plot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 321px;
-  height: 140px;
-  max-width: none;
-}
-
-.chart-label {
-  position: absolute;
+.weight-chart text {
   font-size: 10px;
   font-weight: 500;
-  line-height: normal;
-  color: #71717a;
-  white-space: nowrap;
+  fill: #71717a;
 }
 
-.chart-goal {
+.weight-chart .chart-goal {
   font-weight: 700;
-  color: #8c6600;
+  fill: #8c6600;
 }
 
-.chart-dose {
+.weight-chart .chart-dose {
   font-size: 9px;
   font-weight: 700;
 }

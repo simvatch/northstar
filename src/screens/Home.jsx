@@ -19,6 +19,9 @@ const axisX = [
   { label: 'Mar', left: 295 },
 ]
 
+// Chart label tops are from Figma; SVG text sits on its baseline, 10.4px below the top for 10px Garet
+const BASELINE = 10.4
+
 const stats = [
   { label: 'Waist', value: '−9 cm' },
   { label: 'Last 4 weeks', value: '−6.5 kg' },
@@ -68,17 +71,25 @@ function StatsCard({ toast }) {
             ))}
           </div>
         </div>
-        <div className="weight-chart" aria-label="Weight trend from 110 kg in December towards the 90 kg goal">
-          <Img name="home-weight-plot.svg" className="weight-plot" />
+        <svg className="weight-chart" viewBox="0 0 303 140" role="img" aria-label="Weight trend from 110 kg in December towards the 90 kg goal">
+          <image href={asset('home-weight-plot.svg')} width="321" height="140" preserveAspectRatio="none" />
           {axisY.map((a) => (
-            <span key={a.label} className="chart-label" style={{ left: 0, top: a.top }}>{a.label}</span>
+            <text key={a.label} x="0" y={a.top + BASELINE}>
+              {a.label}
+            </text>
           ))}
-          <span className="chart-label chart-goal" style={{ left: 34, top: 93 }}>Goal 90 kg</span>
-          <span className="chart-label chart-dose" style={{ left: 195, top: 12 }}>Dose ↑</span>
+          <text className="chart-goal" x="34" y={93 + BASELINE}>
+            Goal 90 kg
+          </text>
+          <text className="chart-dose" x="195" y={12 + 9.6}>
+            Dose ↑
+          </text>
           {axisX.map((a) => (
-            <span key={a.label} className="chart-label" style={{ left: a.left, top: 117 }}>{a.label}</span>
+            <text key={a.label} x={a.left} y={117 + BASELINE}>
+              {a.label}
+            </text>
           ))}
-        </div>
+        </svg>
       </div>
       <div className="stats-tiles">
         {stats.map((s) => (
