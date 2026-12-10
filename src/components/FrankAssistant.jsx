@@ -55,8 +55,16 @@ function ActionIcon({ id }) {
 }
 
 // Frosted pop-up with quick actions
-function FrankPanel({ open, onClose, onAction }) {
+function FrankPanel({ open, under, onClose, onAction }) {
   const [shown, closing] = usePresence(open)
+
+  // Skip the fade-in when this appearance starts underneath a dragged chat
+  const [still, setStill] = useState(under)
+  const [wasShown, setWasShown] = useState(Boolean(shown))
+  if (Boolean(shown) !== wasShown) {
+    setWasShown(Boolean(shown))
+    if (shown) setStill(under)
+  }
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -65,7 +73,7 @@ function FrankPanel({ open, onClose, onAction }) {
   }, [open, onClose])
   if (!shown) return null
   return createPortal(
-    <div className={`frank-panel ${closing ? 'closing' : ''}`}>
+    <div className={`frank-panel ${under ? 'frank-panel-under' : ''} ${still ? 'frank-panel-still' : ''} ${closing ? 'closing' : ''}`}>
       <div className="frank-frost" onClick={onClose} />
       <div className="frank-sheet" role="dialog" aria-modal="true" aria-label="Frank, your assistant">
         {actions.map((a) => (
@@ -117,7 +125,7 @@ function FrankSign({ typing }) {
 }
 
 // Full-screen chat with Frank
-function FrankChat({ open, rise, onClose }) {
+function FrankChat({ open, rise, onPeek, onClose }) {
   const [shown, closing] = usePresence(open)
   const toast = useToast()
   const [messages, setMessages] = usePersistentState('frank-chat', seedChat)
@@ -152,6 +160,7 @@ function FrankChat({ open, rise, onClose }) {
     }
     drag.current = { start: e.clientY, lastY: e.clientY, lastT: e.timeStamp, v: 0, dy: 0 }
     sheet.current.style.transition = 'none'
+    onPeek?.(true)
   }
   const onDragMove = (e) => {
     const d = drag.current
@@ -176,6 +185,7 @@ function FrankChat({ open, rise, onClose }) {
     }
     el.style.transition = 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1)'
     el.style.transform = ''
+    onPeek?.(false)
   }
 
   useEffect(() => {
@@ -296,7 +306,9 @@ export function FrankProvider({ children }) {
   const [panelOpen, setPanelOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
   const [chatRise, setChatRise] = useState(false)
-  const chatFromPanel = useRef(false)
+  const [chatFromPanel, setChatFromPanel] = useState(false)
+  const [panelUnder, setPanelUnder] = useState(false)
+  const underTimer = useRef(0)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const toast = useToast()
@@ -327,13 +339,25 @@ export function FrankProvider({ children }) {
   const openChat = useCallback((options) => {
     setPanelOpen(false)
     setChatRise(Boolean(options?.rise))
-    chatFromPanel.current = Boolean(options?.fromPanel)
+    setChatFromPanel(Boolean(options?.fromPanel))
     setChatOpen(true)
   }, [])
   const closeChat = useCallback(() => {
     setChatOpen(false)
-    if (chatFromPanel.current) setPanelOpen(true)
+    if (!chatFromPanel) return
+    setPanelOpen(true)
+    clearTimeout(underTimer.current)
+    underTimer.current = setTimeout(() => setPanelUnder(false), 300)
+  }, [chatFromPanel])
+
+  // Dragging a chat opened from the panel shows the panel underneath it; it stays below until it has faded out
+  const peekPanel = useCallback((on) => {
+    clearTimeout(underTimer.current)
+    setPanelOpen(on)
+    if (on) setPanelUnder(true)
+    else underTimer.current = setTimeout(() => setPanelUnder(false), 300)
   }, [])
+  useEffect(() => () => clearTimeout(underTimer.current), [])
 
   const onAction = (a) => {
     if (a.id === 'frank') return openChat({ fromPanel: true })
@@ -345,8 +369,8 @@ export function FrankProvider({ children }) {
   return (
     <FrankContext.Provider value={{ panelOpen, chatOpen, openPanel, openChat }}>
       {children}
-      <FrankChat open={chatOpen} rise={chatRise} onClose={closeChat} />
-      <FrankPanel open={panelOpen} onClose={closePanel} onAction={onAction} />
+      <FrankChat open={chatOpen} rise={chatRise} onPeek={chatFromPanel ? peekPanel : undefined} onClose={closeChat} />
+      <FrankPanel open={panelOpen} under={panelUnder} onClose={closePanel} onAction={onAction} />
     </FrankContext.Provider>
   )
 }

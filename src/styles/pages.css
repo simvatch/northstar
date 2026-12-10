@@ -29,6 +29,19 @@
   animation: fade-out var(--smart) forwards;
 }
 
+/* Revealed under a chat being dragged down: already in place, below the chat */
+.frank-panel-still:not(.closing) {
+  animation: none;
+}
+
+.frank-panel-under .frank-frost {
+  z-index: 35;
+}
+
+.frank-panel-under .frank-sheet {
+  z-index: 36;
+}
+
 .frank-frost {
   position: fixed;
   z-index: 38;
