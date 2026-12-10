@@ -211,21 +211,24 @@ function Journey({ toast }) {
   )
 }
 
-export default function Home() {
-  const toast = useToast()
-  const { openChat } = useFrank()
-  const sheetRef = useRef(null)
+// Band behind the clock: shows the hero, with the white sheet rising into it pixel for pixel
+function StatusBand({ sheetRef, onCovered }) {
   const bandRef = useRef(null)
-  const [covered, setCovered] = useState(false)
+  const [white, setWhite] = useState(0)
+  const [height, setHeight] = useState(0)
 
-  // Turn the status band white once the sheet slides under it
   useEffect(() => {
     let frame = 0
     const check = () => {
       frame = 0
       const sheet = sheetRef.current
       const band = bandRef.current
-      if (sheet && band) setCovered(sheet.getBoundingClientRect().top <= band.offsetHeight)
+      if (!sheet || !band) return
+      const h = band.offsetHeight
+      const top = sheet.getBoundingClientRect().top
+      setHeight(h)
+      setWhite(Math.round(h - Math.min(Math.max(top, 0), h)))
+      onCovered(top <= 0)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check)
@@ -238,18 +241,32 @@ export default function Home() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [sheetRef, onCovered])
+
+  const waves = { backgroundImage: `url("${asset('home-waves.svg')}")` }
+  const full = height > 0 && white >= height
+
+  // A fresh element per step, so iOS re-reads the colour behind the clock
+  return full ? (
+    <div key="white" className="home-status home-status-white" ref={bandRef} aria-hidden="true" />
+  ) : (
+    <div key={white} className="home-status" ref={bandRef} aria-hidden="true">
+      <div className="home-waves" style={waves} />
+      {white > 0 && <div className="home-status-sheet" style={{ top: height - white }} />}
+    </div>
+  )
+}
+
+export default function Home() {
+  const toast = useToast()
+  const { openChat } = useFrank()
+  const sheetRef = useRef(null)
+  const [covered, setCovered] = useState(false)
   const waves = { backgroundImage: `url("${asset('home-waves.svg')}")` }
 
   return (
     <main className={`home ${covered ? 'home-covered' : ''}`}>
-      {covered ? (
-        <div key="white" className="home-status home-status-white" ref={bandRef} aria-hidden="true" />
-      ) : (
-        <div key="yellow" className="home-status" ref={bandRef} aria-hidden="true">
-          <div className="home-waves" style={waves} />
-        </div>
-      )}
+      <StatusBand sheetRef={sheetRef} onCovered={setCovered} />
       <header className="home-top">
         <div className="home-top-left">
           <button type="button" className="home-programme" onClick={() => toast('Shape is your only programme for now')} aria-label="Switch programme">

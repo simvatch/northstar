@@ -19,11 +19,21 @@
   pointer-events: none;
 }
 
-/* Sheet has slid under the clock: a separate white band, and the hidden hero stops pinning, so iOS re-reads the top colour */
+/* White sheet rising into the band */
+.home-status-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background-color: #fff;
+  border-radius: 44px 44px 0 0;
+}
+
 .home-status-white {
   background-color: #fff;
 }
 
+/* Sheet has slid under the clock: the hidden hero stops pinning, so iOS reads the white band */
 .home-covered .home-hero {
   position: relative;
 }
