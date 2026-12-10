@@ -63,6 +63,7 @@
 
 .screen-fixed .topbar {
   position: relative;
+  top: 0;
   flex: none;
 }
 
