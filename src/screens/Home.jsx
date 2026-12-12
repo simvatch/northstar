@@ -37,6 +37,18 @@ const tasks = [
   { cat: 'LEARN', time: 'Article · 4 min', title: 'Why protein matters on your treatment', small: true },
 ]
 
+const path = [
+  { week: 'W3', left: 0, state: 'done' },
+  { link: 'done', left: 37.38 },
+  { week: 'W4', left: 66.75, state: 'done' },
+  { link: 'done', left: 104.13 },
+  { week: 'W5', left: 133.5, state: 'current', level: 5 },
+  { link: 'todo', left: 180.88 },
+  { week: 'W6', left: 210.25, state: 'locked' },
+  { link: 'todo', left: 247.63 },
+  { week: 'W7', left: 277, state: 'locked' },
+]
+
 // Weight stats card
 function StatsCard({ toast }) {
   const [period, setPeriod] = useState('3M')
@@ -178,21 +190,37 @@ function Tasks({ toast }) {
   )
 }
 
-// Journey card: opens the full journey
+// Journey teaser with mini path
 function Journey({ onOpen }) {
   return (
-    <button type="button" className="journey" onClick={onOpen} aria-label="Your journey: you are 3 months in. See what’s coming">
-      <span className="journey-head">
-        <span className="journey-texts">
-          <span className="journey-title">Your journey</span>
-          <span className="journey-sub">You are 3m in</span>
-        </span>
-        <Img name="journey-expand.svg" size={24} />
-      </span>
-      <span className="journey-track" aria-hidden="true">
-        <img src={asset('journey-run-track.svg')} width="1641.27" height="462.138" alt="" />
-      </span>
-    </button>
+    <section className="journey">
+      <div className="journey-head">
+        <div>
+          <h2>Your journey</h2>
+          <p>Week 5 of 26 · Level 5</p>
+        </div>
+        <span className="journey-chip">3 actions to Level 6</span>
+      </div>
+      <div className="journey-path">
+        {path.map((p) =>
+          p.link ? (
+            <span key={p.left} className={`journey-link journey-link-${p.link}`} style={{ left: p.left }} />
+          ) : (
+            <div key={p.week} className={`journey-step journey-${p.state}`} style={{ left: p.left }}>
+              <span className="journey-circle">
+                {p.state === 'done' && <Img name="home-journey-check.svg" size={16} />}
+                {p.state === 'locked' && <Img name="home-journey-lock.svg" size={14} />}
+                {p.level}
+              </span>
+              <span className="journey-week">{p.week}</span>
+            </div>
+          ),
+        )}
+      </div>
+      <button type="button" className="journey-btn" onClick={onOpen}>
+        See what’s coming
+      </button>
+    </section>
   )
 }
 

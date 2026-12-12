@@ -1174,6 +1174,16 @@
   color: var(--muted);
 }
 
+.file-row-meta img {
+  flex: none;
+}
+
+.file-row-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .video-thumb {
   position: relative;
   flex: none;

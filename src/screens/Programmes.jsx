@@ -4,12 +4,13 @@ import { asset } from '../lib/assets'
 import { ProgressSegments } from '../components/Progress'
 import { usePersistentState } from '../lib/usePersistentState'
 
-// Doctor photos in the consultation card, as placed in Figma
+// Doctor photos in the consultation card, placed as in Figma's 318 × 145 box
+const pct = (v, of) => `${(v / of) * 100}%`
 const doctors = [
   { name: 'progs-doc-1.png', size: 87.047, left: 26.46, top: 41.26 },
   { name: 'progs-doc-2.png', size: 88.101, left: 114.95, top: 6.16 },
   { name: 'progs-doc-3.png', size: 87.047, left: 207.71, top: 41.26 },
-]
+].map((d) => ({ ...d, style: { left: pct(d.left, 318), top: pct(d.top, 145), width: pct(d.size, 318) } }))
 
 // Compact card for a programme not joined yet
 function CompactCard({ name, image, tint, fit, onOpen }) {
@@ -84,7 +85,7 @@ export default function Programmes() {
         <article className="progs-card progs-visit">
           <div className="progs-doctors" aria-hidden="true">
             {doctors.map((d) => (
-              <img key={d.name} src={asset(d.name)} width={d.size} height={d.size} style={{ left: d.left, top: d.top }} alt="" />
+              <img key={d.name} src={asset(d.name)} style={d.style} alt="" />
             ))}
             <img className="progs-msg" src={asset('progs-msg.webp')} alt="" />
             <span className="progs-phone">

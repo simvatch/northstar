@@ -67,7 +67,7 @@ function FileRow({ item, onOpen }) {
         <span className={`file-row-name ${item.kind === 'link' ? 'wrap' : ''}`}>{item.name}</span>
         <span className="file-row-meta">
           {item.kind === 'link' && <Img name="link-small.svg" size={14} />}
-          {meta}
+          <span className="file-row-meta-text">{meta}</span>
         </span>
       </span>
       {item.kind === 'document' && <Img name="more.svg" size={20} />}

@@ -77,8 +77,8 @@ export default function Clinic() {
               </span>
               <span className="topic-info">
                 <span className="topic-head">
-                  <span className="topic-title">
-                    {p.name}
+                  <span className="topic-title topic-title-badged">
+                    <span className="topic-name">{p.name}</span>
                     {p.unread && <span className="topic-badge">{p.unread}</span>}
                   </span>
                   <span className="topic-time">
