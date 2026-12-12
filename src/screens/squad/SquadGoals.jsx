@@ -28,7 +28,7 @@ function Row({ id, rank, plan, cheered, onCheer, expanded, onToggle }) {
               Week {plan.week} · {done} of {total} actions
             </span>
             <span className="progress" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
-              <span className={`progress-fill ${value === 1 ? 'progress-full' : ''}`} style={{ width: `${percent}%` }} />
+              <span className={`progress-fill bar-fill ${value === 1 ? 'progress-full' : ''}`} style={{ width: `${percent}%` }} />
             </span>
           </span>
         </button>
@@ -149,7 +149,7 @@ export default function SquadGoals() {
         </div>
         <div className="segments" aria-hidden="true">
           {plans.me.actions.map((a, i) => (
-            <span key={a.id || i} className={a.done ? 'seg-done' : ''} />
+            <span key={a.id || i}>{a.done && <span className="seg-done bar-fill" style={{ '--fill-index': i }} />}</span>
           ))}
         </div>
         <div className="week-chips">

@@ -9,6 +9,19 @@ import Squad from './screens/squad/Squad'
 import Community from './screens/Community'
 import Library from './screens/Library'
 import Clinic from './screens/Clinic'
+import Programmes from './screens/Programmes'
+
+// App shell: no tab bar on the programme switcher
+function Shell({ children }) {
+  const { pathname } = useLocation()
+  const bare = pathname === '/programmes'
+  return (
+    <div className={`app ${bare ? 'app-bare' : ''}`}>
+      {children}
+      {!bare && <TabBar />}
+    </div>
+  )
+}
 
 // Scroll to top on screen change
 function ScrollReset() {
@@ -26,7 +39,7 @@ export default function App() {
         <SquadProvider>
           <FrankProvider>
           <ScrollReset />
-          <div className="app">
+          <Shell>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/squad" element={<Navigate to="/squad/chat" replace />} />
@@ -34,10 +47,10 @@ export default function App() {
               <Route path="/community" element={<Community />} />
               <Route path="/library" element={<Library />} />
               <Route path="/clinic" element={<Clinic />} />
+              <Route path="/programmes" element={<Programmes />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-            <TabBar />
-          </div>
+          </Shell>
           </FrankProvider>
         </SquadProvider>
       </ToastProvider>

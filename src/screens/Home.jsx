@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Img, useToast } from '../components/ui'
 import { asset } from '../lib/assets'
 import Frank, { FrankAnimated } from '../components/Frank'
 import { useFrank } from '../components/FrankAssistant'
+import JourneySheet from './JourneySheet'
 
 const periods = ['1M', '3M', 'All']
 
@@ -33,18 +35,6 @@ const tasks = [
   { cat: 'NUTRITION', time: '1 min', title: 'Rate your breakfast', done: true },
   { cat: 'ACTIVITY', time: 'Video · 10 min', title: '10-min seated strength', active: true },
   { cat: 'LEARN', time: 'Article · 4 min', title: 'Why protein matters on your treatment', small: true },
-]
-
-const path = [
-  { week: 'W3', left: 0, state: 'done' },
-  { link: 'done', left: 37.38 },
-  { week: 'W4', left: 66.75, state: 'done' },
-  { link: 'done', left: 104.13 },
-  { week: 'W5', left: 133.5, state: 'current', level: 5 },
-  { link: 'todo', left: 180.88 },
-  { week: 'W6', left: 210.25, state: 'locked' },
-  { link: 'todo', left: 247.63 },
-  { week: 'W7', left: 277, state: 'locked' },
 ]
 
 // Weight stats card
@@ -188,37 +178,21 @@ function Tasks({ toast }) {
   )
 }
 
-// Journey teaser with mini path
-function Journey({ toast }) {
+// Journey card: opens the full journey
+function Journey({ onOpen }) {
   return (
-    <section className="journey">
-      <div className="journey-head">
-        <div>
-          <h2>Your journey</h2>
-          <p>Week 5 of 26 · Level 5</p>
-        </div>
-        <span className="journey-chip">3 actions to Level 6</span>
-      </div>
-      <div className="journey-path">
-        {path.map((p) =>
-          p.link ? (
-            <span key={p.left} className={`journey-link journey-link-${p.link}`} style={{ left: p.left }} />
-          ) : (
-            <div key={p.week} className={`journey-step journey-${p.state}`} style={{ left: p.left }}>
-              <span className="journey-circle">
-                {p.state === 'done' && <Img name="home-journey-check.svg" size={16} />}
-                {p.state === 'locked' && <Img name="home-journey-lock.svg" size={14} />}
-                {p.level}
-              </span>
-              <span className="journey-week">{p.week}</span>
-            </div>
-          ),
-        )}
-      </div>
-      <button type="button" className="journey-btn" onClick={() => toast('Your journey is coming soon')}>
-        See what’s coming
-      </button>
-    </section>
+    <button type="button" className="journey" onClick={onOpen} aria-label="Your journey: you are 3 months in. See what’s coming">
+      <span className="journey-head">
+        <span className="journey-texts">
+          <span className="journey-title">Your journey</span>
+          <span className="journey-sub">You are 3m in</span>
+        </span>
+        <Img name="journey-expand.svg" size={24} />
+      </span>
+      <span className="journey-track" aria-hidden="true">
+        <img src={asset('journey-run-track.svg')} width="1641.27" height="462.138" alt="" />
+      </span>
+    </button>
   )
 }
 
@@ -273,6 +247,8 @@ export default function Home() {
   const { openChat } = useFrank()
   const sheetRef = useRef(null)
   const [covered, setCovered] = useState(false)
+  const [journeyOpen, setJourneyOpen] = useState(false)
+  const navigate = useNavigate()
   const waves = { backgroundImage: `url("${asset('home-waves.svg')}")` }
 
   return (
@@ -280,7 +256,7 @@ export default function Home() {
       <StatusBand sheetRef={sheetRef} onCovered={setCovered} />
       <header className="home-top">
         <div className="home-top-left">
-          <button type="button" className="home-programme" onClick={() => toast('Shape is your only programme for now')} aria-label="Switch programme">
+          <button type="button" className="home-programme" onClick={() => navigate('/programmes')} aria-label="Switch programme">
             <Img name="home-logo.png" size={32} className="home-programme-logo" />
             <Img name="chevron-down.svg" size={24} />
           </button>
@@ -308,7 +284,7 @@ export default function Home() {
           <StreakBanner />
           <Tasks toast={toast} />
         </div>
-        <Journey toast={toast} />
+        <Journey onOpen={() => setJourneyOpen(true)} />
         <button type="button" className="ask-frank" onClick={() => openChat({ rise: true })} aria-label="Message Frank">
           <span>Message</span>
           <Img name="home-microphone.svg" size={16} />
@@ -317,6 +293,7 @@ export default function Home() {
       </section>
 
       <Frank />
+      <JourneySheet open={journeyOpen} onClose={() => setJourneyOpen(false)} />
     </main>
   )
 }

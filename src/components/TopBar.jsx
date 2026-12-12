@@ -1,13 +1,15 @@
+import { useNavigate } from 'react-router-dom'
 import { Img, useToast } from './ui'
 
 // Programme switcher and account pill
 export default function TopBar({ showBell = true, variant = 'yellow' }) {
   const toast = useToast()
+  const navigate = useNavigate()
   return (
     <>
     <div className="status-fill" aria-hidden="true" />
     <header className={`topbar topbar-${variant}`}>
-      <button type="button" className="programme-pill" onClick={() => toast('Shape is your only programme for now')} aria-label="Switch programme">
+      <button type="button" className="programme-pill" onClick={() => navigate('/programmes')} aria-label="Switch programme">
         <Img name="home-logo.png" size={32} className="programme-logo" />
         <Img name="chevron-down.svg" size={24} />
       </button>

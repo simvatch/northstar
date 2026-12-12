@@ -85,7 +85,7 @@ export function usePresence(value, ms = 300) {
 }
 
 // Bottom sheet
-export function Sheet({ open, onClose, title, children }) {
+export function Sheet({ open, onClose, title, label, className = '', children }) {
   const [shown, closing] = usePresence(open)
   const backdrop = useRef(null)
   const [settled, setSettled] = useState(false)
@@ -121,10 +121,10 @@ export function Sheet({ open, onClose, title, children }) {
     <div ref={backdrop} className={`sheet-backdrop ${closing ? 'closing' : ''}`} onClick={onClose}>
       <div
         ref={panel}
-        className="sheet"
+        className={`sheet ${className}`}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={title || label}
         onClick={(e) => e.stopPropagation()}
         onAnimationEnd={(e) => e.target === panel.current && !closing && setSettled(true)}
       >

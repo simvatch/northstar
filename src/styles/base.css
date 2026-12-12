@@ -640,6 +640,42 @@ a {
   }
 }
 
+/* Progress fill: grows from the left when it appears */
+.bar-fill {
+  animation: bar-fill 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--fill-delay, 200ms) + var(--fill-index, 0) * 180ms) both;
+}
+
+@keyframes bar-fill {
+  from {
+    clip-path: inset(0 100% 0 0 round 5px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 5px);
+  }
+}
+
+/* Segmented progress */
+.steps-bar {
+  display: flex;
+  gap: 4px;
+}
+
+.steps-bar-seg {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 6px;
+  border-radius: 3px;
+  background: #e0e0e0;
+}
+
+.steps-bar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--amber);
+}
+
 /* Toast */
 .toast {
   position: fixed;
