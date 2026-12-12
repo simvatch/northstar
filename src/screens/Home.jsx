@@ -5,6 +5,7 @@ import { asset } from '../lib/assets'
 import Frank, { FrankAnimated } from '../components/Frank'
 import { useFrank } from '../components/FrankAssistant'
 import JourneySheet from './JourneySheet'
+import { swapScreens } from '../lib/swapScreens'
 
 const periods = ['1M', '3M', 'All']
 
@@ -284,7 +285,7 @@ export default function Home() {
       <StatusBand sheetRef={sheetRef} onCovered={setCovered} />
       <header className="home-top">
         <div className="home-top-left">
-          <button type="button" className="home-programme" onClick={() => navigate('/programmes')} aria-label="Switch programme">
+          <button type="button" className="home-programme" onClick={() => swapScreens(navigate, '/programmes', 'out')} aria-label="Switch programme">
             <Img name="home-logo.png" size={32} className="home-programme-logo" />
             <Img name="chevron-down.svg" size={24} />
           </button>

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Avatar, Sheet, useToast } from '../../components/ui'
 import { useSquad } from '../../data/SquadContext'
 import { leaderboardOrder, members } from '../../data/squad'
+import { ProgressSegments } from '../../components/Progress'
 
 const pct = (plan) => {
   const done = plan.actions.filter((a) => a.done).length
@@ -9,7 +10,7 @@ const pct = (plan) => {
 }
 
 // One leaderboard row; tap to see that member's own plan
-function Row({ id, rank, plan, cheered, onCheer, expanded, onToggle }) {
+function Row({ id, rank, plan, cheered, onCheer, expanded, onToggle, replay }) {
   const mine = id === 'me'
   const { done, total, value } = pct(plan)
   const percent = Math.round(value * 100)
@@ -28,7 +29,7 @@ function Row({ id, rank, plan, cheered, onCheer, expanded, onToggle }) {
               Week {plan.week} · {done} of {total} actions
             </span>
             <span className="progress" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
-              <span className={`progress-fill bar-fill ${value === 1 ? 'progress-full' : ''}`} style={{ width: `${percent}%` }} />
+              <span key={replay} className={`progress-fill bar-fill ${value === 1 ? 'progress-full' : ''}`} style={{ width: `${percent}%` }} />
             </span>
           </span>
         </button>
@@ -36,7 +37,10 @@ function Row({ id, rank, plan, cheered, onCheer, expanded, onToggle }) {
           <span className="board-me-pill">{percent}%</span>
         ) : (
           <button type="button" className={`cheer ${cheered ? 'cheer-sent' : ''}`} onClick={onCheer} aria-pressed={cheered}>
-            👏 {cheered ? 'Sent' : 'Cheer'}
+            <span className="cheer-labels">
+              <span className={cheered ? 'cheer-hidden' : ''}>👏 Cheer</span>
+              <span className={cheered ? '' : 'cheer-hidden'}>👏 Sent</span>
+            </span>
           </button>
         )}
       </div>
@@ -100,6 +104,7 @@ export default function SquadGoals() {
   const { plans, cheers, cheer } = useSquad()
   const toast = useToast()
   const [planOpen, setPlanOpen] = useState(false)
+  const [replay, setReplay] = useState(0)
   const [expanded, setExpanded] = useState(null)
 
   const me = pct(plans.me)
@@ -125,6 +130,7 @@ export default function SquadGoals() {
         rank={ranked.indexOf(r) + 1}
         plan={plans[r.id]}
         cheered={!!cheers[r.id]}
+        replay={r.id === 'me' ? replay : 0}
         expanded={expanded === r.id}
         onToggle={() => setExpanded((e) => (e === r.id ? null : r.id))}
         onCheer={() => {
@@ -147,11 +153,7 @@ export default function SquadGoals() {
           </div>
           <span className="your-week-pct">{myPercent}%</span>
         </div>
-        <div className="segments" aria-hidden="true">
-          {plans.me.actions.map((a, i) => (
-            <span key={a.id || i}>{a.done && <span className="seg-done bar-fill" style={{ '--fill-index': i }} />}</span>
-          ))}
-        </div>
+        <ProgressSegments key={replay} items={plans.me.actions.map((a, i) => ({ id: a.id || i, on: a.done }))} className="week-bar" />
         <div className="week-chips">
           <span>🔥 3-week streak</span>
           <span>+2 actions vs last week</span>
@@ -180,7 +182,13 @@ export default function SquadGoals() {
         )}
       </section>
 
-      <PlanSheet open={planOpen} onClose={() => setPlanOpen(false)} />
+      <PlanSheet
+        open={planOpen}
+        onClose={() => {
+          setPlanOpen(false)
+          setReplay((n) => n + 1)
+        }}
+      />
     </>
   )
 }

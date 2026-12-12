@@ -3,6 +3,7 @@ import { Img, useToast } from '../components/ui'
 import { asset } from '../lib/assets'
 import { ProgressSegments } from '../components/Progress'
 import { usePersistentState } from '../lib/usePersistentState'
+import { swapScreens } from '../lib/swapScreens'
 
 // Doctor photos in the consultation card, placed as in Figma's 318 × 145 box
 const pct = (v, of) => `${(v / of) * 100}%`
@@ -39,7 +40,7 @@ export default function Programmes() {
   const mind = <CompactCard name="Mind" image="progs-mind.webp" tint="#ede8ff" onOpen={() => toast('Mind is coming soon')} />
   const joinShape = () => {
     setJoined(true)
-    navigate('/')
+    swapScreens(navigate, '/', 'in')
   }
 
   return (
@@ -69,7 +70,7 @@ export default function Programmes() {
                 <span className="progs-appt-icon">📅</span>
                 Thu. 10:00 · Dr. Dupont (follow-up)
               </p>
-              <button type="button" className="progs-btn" onClick={() => navigate('/')}>
+              <button type="button" className="progs-btn" onClick={() => swapScreens(navigate, '/', 'in')}>
                 Open my program
                 <Img name="progs-arrow-white.svg" size={20} />
               </button>
