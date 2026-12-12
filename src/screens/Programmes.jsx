@@ -30,7 +30,7 @@ function CompactCard({ name, image, tint, fit, onOpen }) {
   )
 }
 
-// Programme switcher: the first screen; joining Shape unlocks its card and opens the weight app
+// Programme switcher: the first screen, Mind always on top; joining Shape unlocks its card and opens the weight app
 export default function Programmes() {
   const navigate = useNavigate()
   const toast = useToast()
@@ -77,8 +77,8 @@ export default function Programmes() {
           </>
         ) : (
           <>
-            <CompactCard name="Shape" image="progs-shape.webp" tint="#fff4d6" fit={{ left: '5.68%', width: '88.65%' }} onOpen={joinShape} />
             {mind}
+            <CompactCard name="Shape" image="progs-shape.webp" tint="#fff4d6" fit={{ left: '5.68%', width: '88.65%' }} onOpen={joinShape} />
           </>
         )}
 
