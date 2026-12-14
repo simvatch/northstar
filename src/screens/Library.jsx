@@ -13,12 +13,17 @@ const categories = [
   { id: 'mindset', label: '🧠 Mindset' },
 ]
 
+const tools = [
+  { id: 'body-scan', title: 'Body scan', meta: 'See your shape change, beyond the scale', badge: '2 min', cats: ['treatment'] },
+  { id: 'connect', title: 'Connect apps', meta: 'Sync weight & steps automatically', cats: ['activity'] },
+]
+
 const guides = [
   { emoji: '🚀', title: 'Your starter kit', meta: '10 slides', cats: ['treatment'] },
+  { emoji: '🥕', title: 'Popotte', meta: 'Ai recipe maker', cats: ['recipes'] },
+  { emoji: '💪', title: 'Apa', meta: 'Physical activity app', cats: ['activity'] },
   { emoji: '💉', title: 'Injection guide', meta: 'Step by step', cats: ['treatment'] },
   { emoji: '🎧', title: 'Mindful eating', meta: 'Audio · 8 min', cats: ['mindset'] },
-  { emoji: '🍲', title: 'Popotte', meta: 'Your recipe assistant', cats: ['recipes'] },
-  { emoji: '🏃', title: 'APA', meta: 'Adapted activity', cats: ['activity'] },
 ]
 
 const recipes = [
@@ -65,14 +70,15 @@ export default function Library() {
   const open = (title) => toast(`Opening “${title}”…`)
 
   const show = useMemo(() => {
+    const t = tools.filter((x) => (cat === 'all' || x.cats.includes(cat)) && matches(q, x.title, x.meta))
     const g = guides.filter((x) => (cat === 'all' || x.cats.includes(cat)) && matches(q, x.title, x.meta))
     const r = recipes.filter((x) => (cat === 'all' || cat === 'recipes') && matches(q, x.title, x.tag, x.meta))
     const v = videos.filter((x) => (cat === 'all' || cat === 'activity') && matches(q, x.title, x.meta))
     const a = articles.filter((x) => (cat === 'all' || cat === 'articles' || x.cat === cat) && matches(q, x.title, x.tag))
-    return { g, r, v, a, picked: cat === 'all' || cat === 'treatment' ? matches(q, 'Feeling sick in your first weeks of treatment? 7 tips that help') : false }
+    return { t, g, r, v, a, picked: cat === 'all' || cat === 'treatment' ? matches(q, 'Feeling sick in your first weeks of treatment? 7 tips that help') : false }
   }, [cat, q])
 
-  const nothing = !show.picked && !show.g.length && !show.r.length && !show.v.length && !show.a.length
+  const nothing = !show.picked && !show.t.length && !show.g.length && !show.r.length && !show.v.length && !show.a.length
 
   return (
     <main className="screen">
@@ -94,10 +100,32 @@ export default function Library() {
           </button>
         )}
 
-        {show.g.length > 0 && (
+        {(show.t.length > 0 || show.g.length > 0) && (
           <section className="section">
             <SectionHead title="Guides & tools" onAll={all} />
             <div className="guide-grid">
+              {show.t.map((x) => (
+                <button key={x.id} type="button" className={`tool tool-${x.id}`} onClick={() => open(x.title)}>
+                  {x.id === 'body-scan' ? (
+                    <span className="tool-top">
+                      <span className="tool-icon">
+                        <Img name="lib-body-scan.svg" size={24} />
+                      </span>
+                      <span className="tool-badge">{x.badge}</span>
+                    </span>
+                  ) : (
+                    <span className="tool-apps">
+                      <Img name="lib-app-1.png" size={40} />
+                      <Img name="lib-app-2.png" size={40} />
+                    </span>
+                  )}
+                  <span className="tool-texts">
+                    <b>{x.title}</b>
+                    <span>{x.meta}</span>
+                  </span>
+                </button>
+              ))}
+              {show.t.length > 0 && show.g.length > 0 && <Img name="lib-divider.svg" className="guide-divider" />}
               {show.g.map((x) => (
                 <button key={x.title} type="button" className="guide" onClick={() => open(x.title)}>
                   <span className="guide-emoji">{x.emoji}</span>

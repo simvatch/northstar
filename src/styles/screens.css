@@ -701,7 +701,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 20px;
+  padding: min(20px, 5.089vw);
   background: #fff;
   border: 1px solid #ededed;
   border-radius: 36px;
@@ -713,11 +713,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: min(8px, 2.036vw);
   white-space: nowrap;
 }
 
 .journey-head h2 {
-  font-size: 20px;
+  font-size: min(20px, 5.089vw);
   font-weight: 700;
   line-height: normal;
   color: #181415;
@@ -725,17 +726,18 @@
 
 .journey-head p {
   margin-top: 2px;
-  font-size: 13px;
+  font-size: min(13px, 3.308vw);
   font-weight: 500;
   line-height: normal;
   color: #71717a;
 }
 
 .journey-chip {
-  padding: 6px 10px;
+  flex: none;
+  padding: min(6px, 1.527vw) min(10px, 2.545vw);
   background: #ffebeb;
   border-radius: 200px;
-  font-size: 11px;
+  font-size: min(11px, 2.799vw);
   font-weight: 700;
   line-height: normal;
   color: #bf2e33;
@@ -744,7 +746,14 @@
 .journey-path {
   position: relative;
   height: 65px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.journey-path::-webkit-scrollbar {
+  display: none;
 }
 
 .journey-step {

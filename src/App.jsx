@@ -10,6 +10,7 @@ import Community from './screens/Community'
 import Library from './screens/Library'
 import Clinic from './screens/Clinic'
 import Programmes from './screens/Programmes'
+import Splash from './components/Splash'
 
 // App shell: no tab bar on the programme switcher
 function Shell({ children }) {
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Shell>
+          <Splash />
           </FrankProvider>
         </SquadProvider>
       </ToastProvider>

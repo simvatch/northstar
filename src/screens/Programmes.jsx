@@ -51,58 +51,55 @@ export default function Programmes() {
       </div>
 
       <div className="progs-body">
-        <h1 className="progs-title">Did you know we have programs...</h1>
+        <section className="progs-group">
+          <h1 className="progs-title">Did you know we have...</h1>
+          {mind}
+          {!joined && <CompactCard name="Shape" image="progs-shape.webp" tint="#fff4d6" fit={{ left: '5.68%', width: '88.65%' }} onOpen={joinShape} />}
+        </section>
 
-        {joined ? (
-          <>
-            {mind}
-            <article className="progs-card progs-shape">
-              <div className="progs-shape-top">
-                <h2>Shape</h2>
-                <span className="progs-week">Week 5</span>
-              </div>
-              <p className="progs-today">
-                <span>Today</span>
-                <strong>2 / 4 tasks</strong>
-              </p>
-              <ProgressSegments done={2} total={4} className="progs-progress" />
-              <p className="progs-appt">
-                <span className="progs-appt-icon">📅</span>
-                Thu. 10:00 · Dr. Dupont (follow-up)
-              </p>
-              <button type="button" className="progs-btn" onClick={() => swapScreens(navigate, '/', 'in')}>
-                Open my program
+        <section className="progs-group progs-services">
+          <div className="progs-group">
+            <h2 className="progs-title">Your usual services</h2>
+            {joined && (
+              <article className="progs-card progs-shape">
+                <div className="progs-shape-top">
+                  <h2>Shape</h2>
+                  <span className="progs-week">Week 5</span>
+                </div>
+                <p className="progs-today">
+                  <span>Today</span>
+                  <strong>2 / 4 tasks</strong>
+                </p>
+                <ProgressSegments done={2} total={4} className="progs-progress" />
+                <button type="button" className="progs-btn" onClick={() => swapScreens(navigate, '/', 'in')}>
+                  Open my program
+                  <Img name="progs-arrow-white.svg" size={20} />
+                </button>
+              </article>
+            )}
+          </div>
+
+          <article className="progs-card progs-visit">
+            <div className="progs-doctors" aria-hidden="true">
+              {doctors.map((d) => (
+                <img key={d.name} src={asset(d.name)} style={d.style} alt="" />
+              ))}
+              <img className="progs-msg" src={asset('progs-msg.webp')} alt="" />
+              <span className="progs-phone">
+                <img src={asset('progs-phone.webp')} alt="" />
+              </span>
+            </div>
+            <div className="progs-visit-actions">
+              <button type="button" className="progs-btn progs-btn-narrow" onClick={() => navigate('/clinic')}>
+                Book a doctor
                 <Img name="progs-arrow-white.svg" size={20} />
               </button>
-            </article>
-          </>
-        ) : (
-          <>
-            {mind}
-            <CompactCard name="Shape" image="progs-shape.webp" tint="#fff4d6" fit={{ left: '5.68%', width: '88.65%' }} onOpen={joinShape} />
-          </>
-        )}
-
-        <article className="progs-card progs-visit">
-          <div className="progs-doctors" aria-hidden="true">
-            {doctors.map((d) => (
-              <img key={d.name} src={asset(d.name)} style={d.style} alt="" />
-            ))}
-            <img className="progs-msg" src={asset('progs-msg.webp')} alt="" />
-            <span className="progs-phone">
-              <img src={asset('progs-phone.webp')} alt="" />
-            </span>
-          </div>
-          <div className="progs-visit-actions">
-            <button type="button" className="progs-btn progs-btn-narrow" onClick={() => navigate('/clinic')}>
-              Book a visit in 15 min
-              <Img name="progs-arrow-white.svg" size={20} />
-            </button>
-            <button type="button" className="progs-ghost" onClick={() => toast('Opening Qare…')}>
-              Go to Qare
-            </button>
-          </div>
-        </article>
+              <button type="button" className="progs-ghost" onClick={() => toast('Opening Qare…')}>
+                Go to Qare
+              </button>
+            </div>
+          </article>
+        </section>
       </div>
     </main>
   )

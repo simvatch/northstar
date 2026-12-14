@@ -23,7 +23,9 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --top-gap: max(var(--safe-top), 10px);
-  --tabbar-space: calc(64px + 16px + max(var(--safe-bottom), 12px));
+  --tabbar-h: min(64px, 16.285vw);
+  --tabbar-inset: min(4px, 1.018vw);
+  --tabbar-space: calc(var(--tabbar-h) + 16px + max(var(--safe-bottom), 12px));
 }
 
 /* Reset */
@@ -243,10 +245,10 @@ a {
   transform: translateX(-50%);
   bottom: max(var(--safe-bottom), 12px);
   width: calc(min(100vw, 480px) - 2 * var(--pad));
-  height: 64px;
+  height: var(--tabbar-h);
   display: flex;
   align-items: stretch;
-  padding: 4px;
+  padding: var(--tabbar-inset);
   background: var(--bar);
   border-radius: 200px;
   box-shadow: 0 8px 24px rgba(24, 20, 21, 0.18);
@@ -259,7 +261,7 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 2px;
+  padding: min(10px, 2.545vw) 2px;
   border-radius: 200px;
   color: #d9d7d8;
   transition: color var(--smart);
@@ -277,10 +279,10 @@ a {
 /* Selection pill glides between tabs: Figma Smart Animate, ease-out, 300ms */
 .tab-pill {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc((100% - 8px) / var(--tabs, 5));
+  top: var(--tabbar-inset);
+  bottom: var(--tabbar-inset);
+  left: var(--tabbar-inset);
+  width: calc((100% - 2 * var(--tabbar-inset)) / var(--tabs, 5));
   border-radius: 200px;
   background: #fff;
   transform: translateX(calc(var(--index, 0) * 100%));
@@ -290,6 +292,11 @@ a {
 .tab-icon {
   position: relative;
   display: flex;
+}
+
+.tab-icon .mask-icon {
+  width: min(20px, 5.089vw) !important;
+  height: min(20px, 5.089vw) !important;
 }
 
 .tab-dot {
@@ -303,10 +310,10 @@ a {
 }
 
 .tab-label {
-  font-size: 8px;
+  font-size: min(8px, 2.036vw);
   font-weight: 500;
-  line-height: 12px;
-  letter-spacing: -0.16px;
+  line-height: min(12px, 3.053vw);
+  letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -348,7 +355,7 @@ a {
   position: fixed;
   z-index: 41;
   right: calc(max(50vw - 240px, 0px) + var(--pad));
-  bottom: calc(max(var(--safe-bottom), 12px) + 64px + 8px);
+  bottom: calc(max(var(--safe-bottom), 12px) + var(--tabbar-h) + 8px);
   width: 48px;
   height: 40px;
 }
