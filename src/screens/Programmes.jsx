@@ -90,7 +90,7 @@ export default function Programmes() {
               </span>
             </div>
             <div className="progs-visit-actions">
-              <button type="button" className="progs-btn progs-btn-narrow" onClick={() => navigate('/clinic')}>
+              <button type="button" className="progs-btn progs-btn-narrow" onClick={() => toast('Booking a doctor…')}>
                 Book a doctor
                 <Img name="progs-arrow-white.svg" size={20} />
               </button>
