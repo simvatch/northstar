@@ -33,6 +33,9 @@ export default function Clinic() {
           <button type="button" className="clinic-cta" onClick={() => toast('Connecting you with a doctor…')}>
             Speak to a doctor
           </button>
+          <button type="button" className="clinic-cta clinic-cta-outline" onClick={() => toast('Connecting you with a nurse…')}>
+            Chat with a nurse
+          </button>
         </section>
 
         <section className="section">
