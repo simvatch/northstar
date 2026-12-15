@@ -6,9 +6,12 @@ const PREFIX = 'northstar.v2.'
 const pending = new Map()
 let timer = null
 
+let frozen = false
+
 function flush() {
   clearTimeout(timer)
   timer = null
+  if (frozen) return
   for (const [key, value] of pending) {
     try {
       localStorage.setItem(PREFIX + key, JSON.stringify(value))
@@ -27,6 +30,17 @@ function schedule(key, value) {
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', flush)
   document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush())
+}
+
+// Drop every saved value and stop further writes until the page reloads
+export function clearSaved() {
+  frozen = true
+  clearTimeout(timer)
+  timer = null
+  pending.clear()
+  Object.keys(localStorage)
+    .filter((k) => k.startsWith('northstar.'))
+    .forEach((k) => localStorage.removeItem(k))
 }
 
 // useState that survives reloads via localStorage

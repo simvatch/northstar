@@ -4,6 +4,7 @@ import { asset } from '../lib/assets'
 import { ProgressSegments } from '../components/Progress'
 import { usePersistentState } from '../lib/usePersistentState'
 import { swapScreens } from '../lib/swapScreens'
+import { resetPrototype } from '../lib/resetPrototype'
 
 // Doctor photos in the consultation card, placed as in Figma's 318 × 145 box
 const pct = (v, of) => `${(v / of) * 100}%`
@@ -49,6 +50,8 @@ export default function Programmes() {
         <img className="progs-glow progs-glow-warm" src={asset('progs-glow-1.svg')} alt="" />
         <img className="progs-glow progs-glow-cool" src={asset('progs-glow-2.svg')} alt="" />
       </div>
+
+      <button type="button" className="progs-reset" onClick={resetPrototype} aria-label="Reset prototype" />
 
       <div className="progs-body">
         <section className="progs-group">
